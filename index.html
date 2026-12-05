@@ -9,7 +9,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("stit-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 /* Layout: horní lišta · vlevo navigace po sekcích (Akcie / Nemovitosti / Další) · vpravo jedna stránka naráz.
@@ -21,7 +23,7 @@
   --up:#2EE6A6; --down:#FF6B8A; --warn:#FFC163; --hover:rgba(255,255,255,.06);
   --pill-up:rgba(46,230,166,.16); --pill-down:rgba(255,107,138,.16); --pill-warn:rgba(255,193,99,.16); --pill-flat:rgba(255,255,255,.08); --chip:rgba(255,255,255,.06);
   --c1:#A78BFA; --c2:#38BDF8; --c3:#FB7185; --c4:#FB923C; --c5:#2DD4BF; --c6:#94A3B8;
-  --sans:"Inter","IBM Plex Sans",system-ui,sans-serif; --head:"Unbounded","Sora",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Satoshi","Inter",system-ui,sans-serif; --head:"General Sans","Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --r:20px; --shadow:0 30px 60px -40px rgba(0,0,0,.9); --blur:blur(18px) saturate(140%);
   color-scheme:dark;
 }
@@ -427,6 +429,36 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .two.split,.two.split.eq{grid-template-columns:minmax(0,1fr)}
   .form{grid-template-columns:minmax(0,1fr)!important}
 }
+/* ===== inspirace: supahero hero · 21st shader + spotlight · originkit Wire Terrain · kawai blur-in/shuffle ===== */
+.dhero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;margin-bottom:20px;color:#fff;
+  padding:clamp(28px,5vw,60px) clamp(22px,4vw,52px) clamp(130px,15vw,190px);border:1px solid rgba(160,180,255,.22);
+  background:radial-gradient(80% 90% at 30% 0%,#1B2BB8,#050816 72%);box-shadow:0 40px 90px -50px var(--glow)}
+.dhero canvas{position:absolute;left:0;width:100%;display:block;pointer-events:none}
+.dhero #shader{top:0;height:100%;z-index:-2}
+.dhero #terrain{bottom:0;height:62%;z-index:-1}
+.dhero h1{color:#fff;font-size:clamp(34px,5.4vw,68px);line-height:1.02;letter-spacing:-.035em;margin:12px 0 14px;max-width:16ch;text-shadow:0 0 42px rgba(79,124,255,.6)}
+.dhero h1 .dot{color:#2EE6A6}
+.dhero .eyebrow{color:#A9BCFF}
+.dhero .lead{color:rgba(255,255,255,.86);max-width:60ch;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn-p,.btn-g{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;font:600 14px var(--sans);text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-p{background:#fff;color:#0B1238;box-shadow:0 10px 30px -10px rgba(79,124,255,.9)}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.btn-p:hover,.btn-g:hover{transform:translateY(-2px)}.btn-g:hover{background:rgba(255,255,255,.16)}
+/* kawai: blur-in po písmenkách */
+.split .w{display:inline-block;white-space:nowrap}
+.split .c{display:inline-block}
+.split.go .c{animation:blurIn .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*22ms)}
+@keyframes blurIn{from{opacity:0;filter:blur(12px);transform:translateY(.25em) scale(1.06)}to{opacity:1;filter:none;transform:none}}
+/* 21st: spotlight za myší + svítící okraj */
+.card,.htile{--x:50%;--y:50%}
+.card::after,.htile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--x) var(--y),rgba(143,168,255,.95),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.htile::after{background:radial-gradient(240px circle at var(--x) var(--y),rgba(255,255,255,.9),transparent 60%)}
+.card:hover::after,.htile:hover::after{opacity:1}
+@media (max-width:560px){.dhero h1{max-width:none}.dhero #terrain{height:45%}}
+@media (prefers-reduced-motion:reduce){.split.go .c{animation:none}.card::after,.htile::after{transition:none}}
 </style>
 </head>
 <body>
@@ -570,9 +602,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
     <!-- DOMŮ -->
     <section class="view" id="v-domu" hidden>
-      <span class="eyebrow">Investiční štít · týden <span id="d-week">–</span></span>
-      <h1>Všechny tvoje investice <br>na jednom místě</h1>
-      <p class="lead">Akcie počítá matematický model, nemovitosti, auta, zlato a sběratelské zajímavosti hlídají týdenní přehledy trhu. Každou neděli večer se vše obnoví, takže v pondělí ráno máš čistý štít.</p>
+      <div class="dhero">
+        <canvas id="shader" aria-hidden="true"></canvas>
+        <canvas id="terrain" role="img" aria-label="Animovaná drátová krajina, symbol pohybu trhů"></canvas>
+        <span class="eyebrow">Investiční štít · týden <span id="d-week">–</span></span>
+        <h1 class="split">Všechny tvoje investice <br>na jednom místě<span class="dot">.</span></h1>
+        <p class="lead">Akcie počítá matematický model, nemovitosti, auta, zlato a sběratelské zajímavosti hlídají týdenní přehledy trhu. Každou neděli večer se vše obnoví, takže v pondělí ráno máš čistý štít.</p>
+        <div class="cta"><a class="btn-p" href="#prehled">Přehled akcií →</a><a class="btn-g" href="#nemovitosti/kalkulacka">Spočítat výnos bytu</a></div>
+      </div>
       <div class="hgrid" id="home-tiles"></div>
       <div class="zstrip" id="home-zaj"></div>
       <div class="ticker-strip" aria-hidden="true"><div class="tk" id="tk1"></div><div class="tk" id="tk2"></div></div>
@@ -890,6 +927,7 @@ function route(){
   if(!VIEWS.includes(v)||(v==="invtab"&&!INV))v=VIEWS.includes(v)&&v!=="invtab"?v:"domu";
   if(v!=="invtab")cur=v;
   VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});
+  if(window.FX)FX.play($("v-"+v));
   document.querySelectorAll(".side a[data-v]").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   drawSubnav(cur);
   const zt=v==="zaj"&&ZSEL&&INV&&INV.extras?(INV.extras.items.find(i=>i.id===ZSEL)||{}).name:null;
@@ -1479,7 +1517,7 @@ function drawHome(){
     {h:"auta",c:PAL.auta,ic:"🚗",lab:"Auta · svět",num:null,txt:A&&A.world?A.world.stats[0].v:"–",sub:A?A.trendText:"",go:"Aukce a burzy"},
     {h:"mince",c:PAL.mince,ic:"🪙",lab:"Zlato · unce",num:null,txt:M?M.stats[0].v:"–",sub:M?M.trendText:"",go:"Mince a zlato"}];
   $("home-tiles").innerHTML=tiles.map((t,i)=>`<a class="htile" href="#${t.h}" style="--h1:${t.c[0]};--h2:${t.c[1]}"><span class="ic">${t.ic}</span><span class="lab">${t.lab}</span><span class="num" id="ht-${i}">${t.txt||"–"}</span><span class="sub">${esc(t.sub)}</span><span class="go">${t.go} →</span></a>`).join("");
-  tiles.forEach((t,i)=>{if(t.num!=null)countUp($("ht-"+i),t.num,t.fmt)});
+  tiles.forEach((t,i)=>{if(t.num!=null)countUp($("ht-"+i),t.num,t.fmt);else if(window.FX)FX.shuffle($("ht-"+i))});
   if(D){const items=D.akcie.slice().sort((a,b)=>b.skore-a.skore).map(a=>`<span>${esc(a.ticker)} <b class="${a.zmena_tyden>=0?"up":"down"}">${sg(a.zmena_tyden)}</b></span>`).join("");$("tk1").innerHTML=items;$("tk2").innerHTML=items;
     $("home-sig").innerHTML=D.signaly.slice(0,4).map(s=>`<li><span class="pill ${s.typ==="nákup"?"p-up":s.typ==="prodej"||s.typ==="pozor"?"p-down":s.typ==="pásmo"?"p-warn":"p-flat"}">${esc(s.typ)}</span><span>${esc(s.text)}</span></li>`).join("")}
   if(INV){const nw=[];INV.tabs.forEach(t=>{(t.news||[]).slice(0,2).forEach(n=>nw.push({...n,c:t.icon+" "+t.name}));if(t.world)(t.world.news||[]).slice(0,1).forEach(n=>nw.push({...n,c:t.icon+" "+t.name+" · svět"}))});
@@ -1497,6 +1535,69 @@ function drawCal(){
   const cpi=(CFG.cpi||[]).find(d=>d>=today);
   $("cal").innerHTML=`<span class="muted">Příští rozhodnutí Fedu</span><b>${next?dte(next):"–"}</b>`+(cpi?`<span class="muted" style="display:block;margin-top:8px">Inflace CPI</span><b>${dte(cpi)}</b>`:"");
 }
+})();
+</script>
+<script>
+/* efekty z inspirací; běží jen když jsou vidět a vypnou se při prefers-reduced-motion */
+(function(){
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* kawai: rozdělení nadpisů na písmena (aria-label drží čitelný text) */
+function split(el){
+  if(el.dataset.sp)return;el.dataset.sp=1;el.classList.add("split");
+  el.setAttribute("aria-label",el.textContent.replace(/\s+/g," ").trim());let i=0;
+  const wrap=node=>[...node.childNodes].forEach(ch=>{
+    if(ch.nodeType!==3){if(ch.nodeType===1&&ch.tagName!=="BR")wrap(ch);return}
+    const f=document.createDocumentFragment();
+    ch.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){f.append(" ");return}
+      const w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+      [...part].forEach(c=>{const s=document.createElement("span");s.className="c";s.style.setProperty("--i",i++);s.textContent=c;w.append(s)});f.append(w)});
+    ch.replaceWith(f)});
+  wrap(el);
+}
+/* jen statické nadpisy: ty, které JS přepisuje (mají id nebo prvek s id), necháme být */
+document.querySelectorAll(".view h1").forEach(h=>{if(!h.id&&!h.querySelector("[id]"))split(h)});
+const GL="0123456789#%&*+=<>/";
+function shuffle(el){if(!el||RM)return;const fin=el.textContent,t0=performance.now(),d=1000;
+  const tk=now=>{const p=Math.min(1,(now-t0)/d),keep=Math.floor(p*fin.length);
+    el.textContent=[...fin].map((c,k)=>k<keep||/[\s.,–-]/.test(c)?c:GL[Math.random()*GL.length|0]).join("");
+    if(p<1)requestAnimationFrame(tk);else el.textContent=fin};requestAnimationFrame(tk)}
+window.FX={play(v){if(!v||RM)return;v.querySelectorAll(".split").forEach(h=>{h.classList.remove("go");void h.offsetWidth;h.classList.add("go")})},shuffle};
+FX.play(document.querySelector(".view:not([hidden])"));
+/* 21st: spotlight */
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card,.htile");if(!c)return;
+  const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")},{passive:true});
+/* běh jen když je canvas vidět */
+function whenVisible(c,frame){let vis=false,raf=0;const go=t=>{frame(t);if(vis&&!RM)raf=requestAnimationFrame(go)};
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;cancelAnimationFrame(raf);if(vis)raf=requestAnimationFrame(go)}).observe(c)}
+/* 21st: WebGL shader v barvách štítu; bez WebGL zůstane CSS gradient */
+(function(){const c=document.getElementById("shader");if(!c)return;const gl=c.getContext("webgl",{antialias:false,premultipliedAlpha:false});if(!gl)return;
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;vec2 p=uv*2.6;
+  for(int i=1;i<6;i++){float f=float(i);p+=vec2(.55/f*sin(f*p.y+t*.22+.3*f)+m.x*.2,.45/f*cos(f*p.x+t*.18+.5*f)+m.y*.2);}
+  float v=.5+.5*sin(p.x+p.y);vec3 c=mix(vec3(.02,.03,.09),vec3(.18,.32,1.),smoothstep(.3,1.,v));
+  c=mix(c,vec3(.49,.36,1.),smoothstep(.75,1.,v)*.6);c*=smoothstep(1.5,.1,length(uv*vec2(.7,1.2)));gl_FragColor=vec4(c*.85,1.);}`;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,"r"),uT=gl.getUniformLocation(pr,"t"),uM=gl.getUniformLocation(pr,"m"),M={x:0,y:0,tx:0,ty:0};
+  addEventListener("pointermove",e=>{M.tx=e.clientX/innerWidth-.5;M.ty=.5-e.clientY/innerHeight},{passive:true});
+  const fit=()=>{c.width=Math.max(1,c.clientWidth*.6);c.height=Math.max(1,c.clientHeight*.6);gl.viewport(0,0,c.width,c.height)};
+  const draw=now=>{M.x+=(M.tx-M.x)*.04;M.y+=(M.ty-M.y)*.04;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,RM?8:now/1000);gl.uniform2f(uM,M.x,M.y);gl.drawArrays(gl.TRIANGLES,0,3)};
+  new ResizeObserver(()=>{fit();draw(performance.now())}).observe(c);whenVisible(c,draw)})();
+/* originkit: Wire Terrain – drátová krajina v perspektivě */
+(function(){const c=document.getElementById("terrain");if(!c)return;const x=c.getContext("2d");let w=0,h=0;
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};
+  const COLS=46,ROWS=22,H=(u,v,t)=>Math.sin(u*2.1+t*.6)*.5+Math.sin(v*3.3-t*.9+u)*.35+Math.sin((u+v)*5.2+t*.4)*.15;
+  const draw=now=>{const t=RM?3:now/1000;x.clearRect(0,0,w,h);
+    const P=(i,j)=>{const z=1+j/ROWS*5,u=i/COLS-.5,v=j/ROWS-t*.05,y=H(u*4,v*4,t);
+      return[w/2+u*w*1.9/z,h*.12+(h*.95)/z*1.4-y*h*.22/z,z,y]};
+    for(let j=ROWS;j>=0;j--){x.beginPath();for(let i=0;i<=COLS;i++){const[a,b]=P(i,j);i?x.lineTo(a,b):x.moveTo(a,b)}
+      const al=.08+.5*(1-j/ROWS);x.strokeStyle=`rgba(120,150,255,${al})`;x.lineWidth=1;x.stroke()}
+    for(let i=0;i<=COLS;i+=2){x.beginPath();for(let j=0;j<=ROWS;j++){const[a,b]=P(i,j);j?x.lineTo(a,b):x.moveTo(a,b)}x.strokeStyle="rgba(124,92,255,.16)";x.stroke()}
+    /* hřebeny zvýrazněné zeleně jako vrcholy grafu */
+    for(let j=0;j<=ROWS;j+=1)for(let i=0;i<=COLS;i++){const[a,b,z,y]=P(i,j);if(y>.72){x.fillStyle=`rgba(46,230,166,${.9/z})`;x.fillRect(a-1,b-1,2,2)}}};
+  new ResizeObserver(()=>{fit();draw(performance.now())}).observe(c);whenVisible(c,draw)})();
 })();
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
