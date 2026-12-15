@@ -605,7 +605,6 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
     <a href="#pravidla" data-v="pravidla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4Z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg><span class="t">Pravidla</span></a>
     <a href="#riziko" data-v="riziko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M3 21h18"/></svg><span class="t">Riziko portfolia</span></a>
     <a href="#krize" data-v="krize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg><span class="t">Krize a stres testy</span></a>
-    <a href="#rebalancovani" data-v="rebal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/></svg><span class="t">Rebalancování</span></a>
     <details class="cgrp" id="cgrp"><summary class="subl">Skupiny akcií a Fed</summary>
     <div class="cats" id="cats"></div>
     <div class="cal" id="cal"></div></details>
@@ -868,13 +867,6 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
       <a class="nextc htile" href="#nemovitosti/kalkulacka" data-scroll="byt-model"><span class="nn">03 / 03 · Další</span><b class="sweep">Investiční byt →</b><span>Byt vypadá jako jistota. Porovnej ho za 10 let se stejnými penězi v ETF.</span></a>
     </section>
 
-    <!-- REBALANCOVÁNÍ (stránka rebalancer/ ze fin-agent build.py, vložená bez vlastní lišty) -->
-    <section class="view" id="v-rebal" hidden>
-      <span class="eyebrow">Akcie · nástroj</span>
-      <h1>Rebalancování portfolia</h1>
-      <p class="lead">Napiš portfolio běžnou řečí, porovnej váhy s cílem a dostaneš přesné příkazy BUY a SELL. Jen analýza a simulace, nic se nenakupuje.</p>
-      <iframe id="rebal-frame" title="Rebalancování portfolia" style="display:block;width:100%;min-height:80vh;border:0;border-radius:var(--r);background:transparent"></iframe>
-    </section>
 
 
 
@@ -1364,10 +1356,10 @@ addEventListener("resize",()=>{clearTimeout(window.__rt);window.__rt=setTimeout(
 
 /* routing */
 let INV=null,CFG=null;
-const VIEWS=["domu","prehled","akcie","portfolio","temata","simulace","riziko","krize","rebal","pravidla","investice","invtab","nem-prehled","nem-kalk","nem-metodika","nem-fin","nem-check","aut-prehled","aut-kalk","aut-metodika","aut-check","zaj"];
+const VIEWS=["domu","prehled","akcie","portfolio","temata","simulace","riziko","krize","pravidla","investice","invtab","nem-prehled","nem-kalk","nem-metodika","nem-fin","nem-check","aut-prehled","aut-kalk","aut-metodika","aut-check","zaj"];
 const NEMSUB={"":"nem-prehled","trh":"invtab","kalkulacka":"nem-kalk","jak-nakupovat":"nem-metodika","financovani":"nem-fin","checklist":"nem-check"};
 const AUTSUB={"":"aut-prehled","trh":"invtab","kalkulacka":"aut-kalk","jak-nakupovat":"aut-metodika","checklist":"aut-check"};
-const TITLES={domu:"Domů",prehled:"Přehled akcií",akcie:"Akcie",portfolio:"Portfolio",temata:"Tržní témata",simulace:"Simulace",riziko:"Riziko portfolia",krize:"Krize a stres testy",rebal:"Rebalancování",pravidla:"Pravidla",investice:"Další investice","nem-prehled":"Nemovitosti","nem-kalk":"Kalkulačka výnosu","nem-metodika":"Jak nakupovat nemovitosti","nem-fin":"Financování 2026","nem-check":"Checklist před koupí","aut-prehled":"Auta","aut-kalk":"Kalkulačka nákladů auta","aut-metodika":"Jak koupit veterána","aut-check":"Checklist prohlídky auta",zaj:"Zajímavosti"};
+const TITLES={domu:"Domů",prehled:"Přehled akcií",akcie:"Akcie",portfolio:"Portfolio",temata:"Tržní témata",simulace:"Simulace",riziko:"Riziko portfolia",krize:"Krize a stres testy",pravidla:"Pravidla",investice:"Další investice","nem-prehled":"Nemovitosti","nem-kalk":"Kalkulačka výnosu","nem-metodika":"Jak nakupovat nemovitosti","nem-fin":"Financování 2026","nem-check":"Checklist před koupí","aut-prehled":"Auta","aut-kalk":"Kalkulačka nákladů auta","aut-metodika":"Jak koupit veterána","aut-check":"Checklist prohlídky auta",zaj:"Zajímavosti"};
 let ZSEL=null;
 /* Riziko portfolia, Krize, podrobný model bytu: model/riziko.js + data model/data.js, načtou se jednou při prvním otevření */
 let RZ=null;
@@ -1376,12 +1368,6 @@ function loadRiziko(){
   const add=(src,next)=>{const s=document.createElement("script");s.src=src;s.onload=next||null;s.onerror=()=>toast("Model rizika se nepodařilo načíst");document.body.append(s)};
   add("model/data.js",()=>add("model/riziko.js",()=>add("model/mptfx.js")));
 }
-/* Rebalancování: stránka rebalancer/ ve vložení, výška podle obsahu */
-function loadRebal(){
-  const f=$("rebal-frame");if(f.src)return;
-  f.addEventListener("load",()=>{try{const d=f.contentDocument,fit=()=>{f.style.height=d.documentElement.scrollHeight+"px"};new ResizeObserver(fit).observe(d.body);fit()}catch(e){}});
-  f.src="rebalancer/";
-}
 function route(){
   const h=(location.hash||"#domu").slice(1).split("/").map(decodeURIComponent);
   let v=h[0]||"domu",tab=null,reg=null,cur=null;
@@ -1389,7 +1375,6 @@ function route(){
   else if(v==="auta"){if(h[1]==="svet"){v="invtab";tab="auta";reg="svet";cur="aut-trh"}else{v=AUTSUB[h[1]||""]||"aut-prehled";if(v==="invtab"){tab="auta";reg=h[2];cur="aut-trh"}}}
   else if(v==="mince"){tab=v;reg=h[1];v="invtab";cur="mince"}
   else if(v==="zajimavosti"){v="zaj";ZSEL=h[1]||null}
-  else if(v==="rebalancovani")v="rebal";
   if(!VIEWS.includes(v)||(v==="invtab"&&!INV))v=VIEWS.includes(v)&&v!=="invtab"?v:"domu";
   if(v!=="invtab")cur=v;
   VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});
@@ -1397,7 +1382,6 @@ function route(){
   document.querySelectorAll(".side a[data-v]").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   drawSubnav(cur);
   if(["riziko","krize","nem-kalk","pravidla"].includes(v))loadRiziko();
-  if(v==="rebal")loadRebal();
   const zt=v==="zaj"&&ZSEL&&INV&&INV.extras?(INV.extras.items.find(i=>i.id===ZSEL)||{}).name:null;
   document.title=(tab&&INV?(INV.tabs.find(t=>t.id===tab).name+(reg==="svet"?" ve světě":"")):zt||TITLES[v]||"Investiční štít")+" · Investiční štít";
   if(!(v==="zaj"&&h[1]))window.scrollTo(0,0);
