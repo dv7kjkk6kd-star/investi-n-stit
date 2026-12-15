@@ -78,3 +78,94 @@
   .mpt .chapters li{margin-bottom:8vh}
   .mpt .feed li{grid-template-columns:1fr auto}
 }
+
+/* ---- vylepšení podle web-z-inspirace (15. 12. 2026): hero, pásy, wow prvky (model/mptfx.js) ---- */
+.mpt .mhero{isolation:isolate;padding:clamp(28px,4vw,48px);margin-bottom:18px;background:linear-gradient(135deg,var(--h1),var(--h2) 70%,#FF5A5F 130%)}
+.mpt .mhero.kz{background:linear-gradient(135deg,#1A0618,var(--h1) 35%,var(--h2) 85%,#FF8A3D)}
+.mpt .mhero.byt{background:linear-gradient(135deg,var(--h1),var(--h2) 65%,#FFC163)}
+.mpt .mh-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.mpt .mhero h1,.mpt .mhero h2.mh{font:800 clamp(38px,5vw,72px)/.98 var(--head);letter-spacing:-.04em;margin:10px 0 14px;color:#fff;text-wrap:balance}
+.mpt .mhero h2.mh{max-width:18ch}
+.mpt .mhero p{text-wrap:pretty}.mpt .mhero p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.mpt .mhero .cta{margin-top:20px}
+.mpt .mhero .hstats{margin-top:clamp(22px,3vw,34px)}
+.mpt .mhero .hstats span span{color:#fff;font-weight:600}
+.mpt .trk{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.mpt .trk{animation:mptTrk 1s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes mptTrk{from{letter-spacing:-.4em;opacity:0;filter:blur(6px)}}
+/* Riziko: puls portfolia */
+.mpt .pulse{background:rgba(5,9,30,.55);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:14px 16px;backdrop-filter:blur(10px);min-width:0}
+.mpt .pulse canvas{display:block;width:100%;height:210px;cursor:pointer}
+.mpt .pulse .cap{display:flex;justify-content:space-between;gap:10px;font:600 12px var(--mono);color:#cfd6ee;margin:2px 0 8px}
+.mpt .pulse .cap:last-child{margin:8px 0 0}
+.mpt .pulse .cap b{color:#FFC163;font-weight:600}.mpt .pulse .cap i{display:inline-block;width:14px;height:2px;background:#ff5a4e;vertical-align:middle;margin-right:6px}
+.mpt .pulse.hit{box-shadow:0 0 0 2px #ff5a4e,0 0 40px -6px #ff5a4e}
+/* Krize: tep 22× (kawai Heartbeat Burst), krach (kawai Glitch RGB) */
+.mpt .beat{text-align:center;color:#fff}
+.mpt .beat small{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.mpt .beat .hb{display:block;font:800 clamp(90px,13vw,190px)/.95 var(--head);letter-spacing:-.05em;margin:4px 0;text-shadow:0 0 60px rgba(255,90,78,.7)}
+@media (prefers-reduced-motion:no-preference){.mpt .beat .hb{animation:mptBeat 1.6s ease-in-out infinite}}
+@keyframes mptBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.08)}20%{transform:scale(.97)}30%{transform:scale(1.05)}}
+.mpt .btn-p.crash{background:#fff;color:#C81E4B;box-shadow:0 14px 34px -10px rgba(255,90,78,.9)}
+.mpt .glitch{position:relative}
+.mpt .glitch::before,.mpt .glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
+.mpt .glitch::before{color:#57f0ff;animation:mptG1 .5s steps(2) 3;mix-blend-mode:screen}
+.mpt .glitch::after{color:#ff3d6e;animation:mptG2 .5s steps(2) 3;mix-blend-mode:screen}
+@keyframes mptG1{0%{transform:translate(-4px,2px);clip-path:inset(0 0 60% 0)}50%{transform:translate(4px,-2px);clip-path:inset(40% 0 20% 0)}100%{transform:none;clip-path:inset(100% 0 0 0)}}
+@keyframes mptG2{0%{transform:translate(4px,-1px);clip-path:inset(50% 0 0 0)}50%{transform:translate(-4px,2px);clip-path:inset(10% 0 55% 0)}100%{transform:none;clip-path:inset(100% 0 0 0)}}
+.mpt .quake{animation:mptQuake .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes mptQuake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px) rotate(.3deg)}30%,50%,70%{transform:translate(-7px,2px) rotate(-.4deg)}40%,60%{transform:translate(7px,-1px)}}
+#alarm{position:fixed;inset:0;z-index:80;pointer-events:none;background:radial-gradient(circle,transparent 40%,rgba(224,36,94,.45));animation:mptAlarm .9s ease-out forwards}
+@keyframes mptAlarm{0%,40%{opacity:1}20%{opacity:.3}100%{opacity:0}}
+/* marquee v barvě stránky */
+.mpt .marq{margin:0 0 22px}
+.mpt .marq.red{background:#2A0A1E;color:#FF8A9E;transform:rotate(1deg)}
+.mpt .marq [data-k]{color:#fff}
+/* barevné pásy sekcí: každý scroll jiná scéna */
+.mpt .mband{position:relative;border-radius:32px;padding:clamp(22px,3vw,36px);margin-top:26px}
+.mpt .mband.mint{background:linear-gradient(135deg,#E3FFE9,#C9F7DD 50%,#D9FF8A)}
+.mpt .mband.amber{background:linear-gradient(135deg,#FFF1D6,#FFD9A8 60%,#FFB3B3)}
+.mpt .mband.sky{background:linear-gradient(135deg,#E4ECFF,#D4DBFF 55%,#EBD9FF)}
+.mpt .mband.peach{background:linear-gradient(135deg,#FFE9DB,#FFD6BF 55%,#FFF1C9)}
+.mpt .mband>.eyebrow,.mpt .mband>h2,.mpt .mband>p.lead{color:#0B1238}
+.mpt .mband>p.lead a{color:#2B4BFF}
+:root[data-theme="dark"] .mpt .mband.mint{background:linear-gradient(135deg,#0B2A22,#0E3B2C 55%,#24380B)}
+:root[data-theme="dark"] .mpt .mband.amber{background:linear-gradient(135deg,#2E1A08,#3D2309 60%,#3A1218)}
+:root[data-theme="dark"] .mpt .mband.sky{background:linear-gradient(135deg,#0E1640,#18205A 55%,#2A1650)}
+:root[data-theme="dark"] .mpt .mband.peach{background:linear-gradient(135deg,#33180C,#40200F 55%,#3A2E0C)}
+:root[data-theme="dark"] .mpt .mband>.eyebrow,:root[data-theme="dark"] .mpt .mband>h2,:root[data-theme="dark"] .mpt .mband>p.lead{color:#EEF2FF}
+:root[data-theme="dark"] .mpt .mband>p.lead a{color:#9DB4FF}
+/* caption se zvýrazňovačem (fin-agent) má tady menší okraje */
+.mpt .caption{margin:40px auto 10px}
+/* karta Další → (21st Animate Card + kawai Spotlight) */
+.mpt .nextc{position:relative;display:grid;gap:6px;margin:44px 0 6px;padding:clamp(24px,3.4vw,40px);border-radius:28px;text-decoration:none;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0B1A7A,#2B4BFF 55%,#E0245E);box-shadow:0 30px 60px -30px rgba(43,75,255,.7)}
+.mpt .nextc .nn{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.mpt .nextc b{font:800 clamp(30px,4.4vw,58px)/1 var(--head);letter-spacing:-.035em}
+.mpt .nextc>span:last-child{max-width:60ch;opacity:.9}
+.mpt .sweep{background:linear-gradient(100deg,#fff 40%,#C6F432 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:no-preference){.mpt .nextc:hover .sweep{animation:shine 1.2s linear}}
+.mpt .nextc:focus-visible{outline:3px solid #C6F432;outline-offset:3px}
+/* Byt: závod byt vs. ETF */
+.mpt .race{position:relative}
+.mpt .rc-year{position:absolute;right:22px;top:14px;text-align:right;font-family:var(--mono);color:#A3AED6}
+.mpt .rc-year span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block}
+.mpt .rc-year b{font:800 46px/1 var(--head);color:#FFC163}
+.mpt .lanes{display:grid;gap:14px;margin:20px 0 14px}
+.mpt .lane{display:grid;grid-template-columns:9.5em 1fr 7.5em;gap:12px;align-items:center;font:600 13px var(--mono)}
+.mpt .lane .tr{position:relative;height:46px;border-radius:14px;margin-right:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 10%),rgba(255,255,255,.04);overflow:visible}
+.mpt .lane .fill{position:absolute;left:0;top:0;bottom:0;border-radius:14px;opacity:.35;width:0}
+.mpt .lane .run{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font-size:30px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.mpt .lane .val{color:#fff;white-space:nowrap;text-align:right}
+.mpt .rc-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mpt .rc-foot p{margin:0;color:#cfd6ee;font-family:var(--sans)}
+.mpt .rc-foot p b{color:#C6F432}
+.mpt .mfinal{margin-top:40px}
+@media (max-width:900px){
+  .mpt .mh-grid{grid-template-columns:1fr}
+  .mpt .lane{grid-template-columns:1fr}
+  .mpt .rc-year{position:static;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.mpt .beat .hb,.mpt .glitch::before,.mpt .glitch::after,.mpt .quake{animation:none}}
+.mpt[id],.mpt [id]{scroll-margin-top:96px}
+.mpt .pulse .pz{display:block;margin-top:4px;font:12px var(--mono);color:#8f9ac4}

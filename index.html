@@ -729,22 +729,35 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
     <!-- RIZIKO PORTFOLIA (model/riziko.js) -->
     <section class="view mpt" id="v-riziko" hidden>
-      <span class="eyebrow">Akcie · riziko</span>
-      <h1>Kolik může portfolio ztratit</h1>
-      <p class="lead">Vzorové portfolio za 1 000 000 Kč ze šesti aktiv: americké a evropské akcie, ČEZ, Komerční banka, dluhopisy a zlato. 1 505 obchodních dní, všechno přepočtené na koruny. Value at Risk (VaR) říká, kolik se ztratí v nejhorším 1 % dní.</p>
-      <div class="res kpis">
-        <div class="r"><span>VaR 99 % · 1 den</span><b class="gL" data-k="risk/res/var_es/hist_99_1d/VaR" data-f="kcneg">−20 577 Kč</b><small>nejhorší 1 % dní</small></div>
-        <div class="r"><span>Expected Shortfall</span><b class="gH" data-k="risk/res/var_es/hist_99_1d/ES" data-f="kcneg">−26 590 Kč</b><small>průměr těch nejhorších dní</small></div>
-        <div class="r"><span>Normální model</span><b class="gC" data-k="risk/res/var_es/param_99_1d/VaR" data-f="kcneg">−16 378 Kč</b><small>tlusté chvosty nevidí</small></div>
-        <div class="r"><span>Největší propad</span><b class="gL" data-k="risk/res/max_drawdown" data-f="pct100">−10,9 %</b><small>od maxima, 2020–2026</small></div>
+      <div class="hero mhero" style="--h1:#0B1A7A;--h2:#3557FF" data-mark="VaR">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="mh-grid">
+          <div>
+            <span class="eyebrow trk">01 / 03 · Akcie · riziko</span>
+            <h1>Jeden špatný den. Kolik tě bude stát?</h1>
+            <p>Vzorové portfolio za 1 000 000 Kč ze šesti aktiv: americké a evropské akcie, ČEZ, Komerční banka, dluhopisy a zlato. 1 505 obchodních dní, všechno přepočtené na koruny. Value at Risk (VaR) říká, kolik se ztratí v nejhorším 1 % dní.</p>
+            <div class="cta"><button class="btn-p mag" type="button" data-go="riz-toy">Postav si portfolio ↓</button><a class="btn-g mag" href="#krize">Kdy model selhal →</a></div>
+          </div>
+          <div class="pulse"><div class="cap"><span>Puls portfolia · skutečné dny</span><b id="pulseD">den –</b></div>
+            <canvas id="pulse" aria-label="Animace: denní zisky a ztráty vzorového portfolia den po dni, korálová čára je VaR 99 %"></canvas>
+            <div class="cap"><span><i></i>VaR 99 % · <span data-k="risk/res/var_es/hist_99_1d/VaR" data-f="kcneg">−20 577 Kč</span></span><b id="pulseN">přestřeleno 0×</b></div><small class="pz">Klikni na graf: pauza / pokračovat</small></div>
+        </div>
+        <div class="hstats kpis">
+          <div><b class="shf" data-k="risk/res/var_es/hist_99_1d/VaR" data-f="kcneg">−20 577 Kč</b><span>VaR 99 % · 1 den, nejhorší 1 % dní</span></div>
+          <div><b class="shf" data-k="risk/res/var_es/hist_99_1d/ES" data-f="kcneg">−26 590 Kč</b><span>Expected Shortfall, průměr těch nejhorších dní</span></div>
+          <div><b class="shf" data-k="risk/res/var_es/param_99_1d/VaR" data-f="kcneg">−16 378 Kč</b><span>Normální model, tlusté chvosty nevidí</span></div>
+          <div><b class="shf" data-k="risk/res/max_drawdown" data-f="pct100">−10,9 %</b><span>Největší propad od maxima, 2020–2026</span></div>
+        </div>
       </div>
+      <div class="marq" aria-hidden="true"><div class="mq"><span>VaR 99 % <span data-k="risk/res/var_es/hist_99_1d/VaR" data-f="kcneg">−20 577 Kč</span></span><span>✦</span><span>Expected Shortfall <span data-k="risk/res/var_es/hist_99_1d/ES" data-f="kcneg">−26 590 Kč</span></span><span>✦</span><span>1 505 dní</span><span>✦</span><span>6 aktiv</span><span>✦</span><span>Propad <span data-k="risk/res/max_drawdown" data-f="pct100">−10,9 %</span></span><span>✦</span><span>Roční volatilita <span data-k="risk/res/annual_volatility" data-f="pct2">–</span></span><span>✦</span></div><div class="mq"><span>VaR 99 % <span data-k="risk/res/var_es/hist_99_1d/VaR" data-f="kcneg">−20 577 Kč</span></span><span>✦</span><span>Expected Shortfall <span data-k="risk/res/var_es/hist_99_1d/ES" data-f="kcneg">−26 590 Kč</span></span><span>✦</span><span>1 505 dní</span><span>✦</span><span>6 aktiv</span><span>✦</span><span>Propad <span data-k="risk/res/max_drawdown" data-f="pct100">−10,9 %</span></span><span>✦</span><span>Roční volatilita <span data-k="risk/res/annual_volatility" data-f="pct2">–</span></span><span>✦</span></div></div>
       <div class="term-card" style="margin-top:16px">
         <div class="ch"><h2>Rozdělení denních zisků a ztrát</h2><small>korálově nejhorší 1 % dní, z nich se počítá VaR</small></div>
         <canvas id="pix" style="width:100%;height:320px;display:block;cursor:crosshair" aria-label="Histogram denních zisků a ztrát portfolia, nejhorší 1 % dní korálově"></canvas>
         <p class="note" style="padding:8px 0 0">Najeď myší na sloupec. Expected Shortfall je průměrná ztráta ve dnech horších než VaR. Normální model tlusté chvosty nevidí, proto ukáže menší číslo.</p>
       </div>
 
-      <div class="sec">
+      <p class="caption rv">Normální model ti řekne, že je to v pohodě. <span class="k">Tlusté chvosty</span> řeknou <span class="hl">pravdu.</span></p>
+      <div class="sec mband mint" id="riz-toy">
         <span class="eyebrow">Hračka · postav si portfolio</span>
         <h2>Kolik bys ztratil ty?</h2>
         <p class="lead">Posuň váhy. Model hned přepočítá VaR z 1 505 skutečných dní, stejně jako Python verze. Váhy se samy sečtou na 100 %.</p>
@@ -778,21 +791,32 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
         </div>
       </div>
 
-      <div class="sec">
+      <div class="sec mband sky">
         <span class="eyebrow">Korelace</span>
         <h2>Co se hýbe spolu</h2>
         <p class="lead">Čím tlustší modrá čára, tím víc dvě aktiva rostou a padají společně. Korálová znamená, že jdou proti sobě. Najeď na bod.</p>
         <div class="term-card"><canvas id="burst" style="width:100%;height:480px;display:block;color:#eef1ff" aria-label="Korelační hvězda šesti aktiv"></canvas></div>
       </div>
       <p class="hint">Data: Yahoo Finance, denní ceny 1. 12. 2020 – 27. 11. 2026, přepočet kurzem USD/CZK. Jak model počítá, najdeš v <a href="#pravidla">Pravidlech</a>. Co se stane v krizi: <a href="#krize">Krize a stres testy</a>.</p>
+      <a class="nextc htile" href="#krize"><span class="nn">02 / 03 · Další</span><b class="sweep">Krize a stres testy →</b><span>Model slíbil jednou za sto dní. Realita přestřelila 22×. Spusť si vlastní krach.</span></a>
     </section>
 
     <!-- KRIZE A STRES TESTY (model/riziko.js) -->
     <section class="view mpt" id="v-krize" hidden>
-      <span class="eyebrow">Akcie · riziko</span>
-      <h1>Krize a stres testy</h1>
-      <p class="lead">Model řekl, že se to stane jednou za sto dní. Každý den z posledních 250 dní odhadl, kolik se zítra může ztratit. Tady je, kolikrát realita přestřelila. Scrolluj a sleduj graf. Portfolio je stejné jako v <a href="#riziko">Riziku portfolia</a>.</p>
-      <div class="story">
+      <div class="hero mhero kz" style="--h1:#3A0B2E;--h2:#E0245E" data-mark="22×">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="mh-grid">
+          <div>
+            <span class="eyebrow trk">02 / 03 · Akcie · krize</span>
+            <h1 data-text="Jednou za sto dní? Realita se nedrží.">Jednou za sto dní? Realita se nedrží.</h1>
+            <p>Model řekl, že se to stane jednou za sto dní. Každý den z posledních 250 dní odhadl, kolik se zítra může ztratit. Tady je, kolikrát realita přestřelila. Scrolluj a sleduj graf. Portfolio je stejné jako v <a href="#riziko">Riziku portfolia</a>.</p>
+            <div class="cta"><button class="btn-p mag crash" type="button" id="crashBtn">Spusť krach 💥</button><button class="btn-g mag" type="button" data-go="kz-story">Ukaž, kdy selhal ↓</button></div>
+          </div>
+          <div class="beat"><small>Model selhal</small><b class="hb" data-k="risk/res/backtest_99/var_hist/exceptions" data-f="x">22×</b><span>čekat se dalo <b>12,6</b>× za 1 255 dní</span></div>
+        </div>
+      </div>
+      <div class="marq red" aria-hidden="true"><div class="mq"><span>Krach akcií <span data-k="risk/res/stress_tests/3/pnl_czk" data-f="kc">−160 950 Kč</span></span><span>✦</span><span>Inflace 2022 <span data-k="risk/res/stress_tests/0/pnl_czk" data-f="kc">−90 684 Kč</span></span><span>✦</span><span>Sazby +2 p. b. <span data-k="risk/res/stress_tests/5/pnl_czk" data-f="kc">−82 000 Kč</span></span><span>✦</span><span>Silná koruna <span data-k="risk/res/stress_tests/4/pnl_czk" data-f="kc">−80 000 Kč</span></span><span>✦</span><span>Celní šok 2025 <span data-k="risk/res/stress_tests/1/pnl_czk" data-f="kc">−74 838 Kč</span></span><span>✦</span><span>Stagflace <span data-k="risk/res/stress_tests/6/pnl_czk" data-f="kc">−73 915 Kč</span></span><span>✦</span></div><div class="mq"><span>Krach akcií <span data-k="risk/res/stress_tests/3/pnl_czk" data-f="kc">−160 950 Kč</span></span><span>✦</span><span>Inflace 2022 <span data-k="risk/res/stress_tests/0/pnl_czk" data-f="kc">−90 684 Kč</span></span><span>✦</span><span>Sazby +2 p. b. <span data-k="risk/res/stress_tests/5/pnl_czk" data-f="kc">−82 000 Kč</span></span><span>✦</span><span>Silná koruna <span data-k="risk/res/stress_tests/4/pnl_czk" data-f="kc">−80 000 Kč</span></span><span>✦</span><span>Celní šok 2025 <span data-k="risk/res/stress_tests/1/pnl_czk" data-f="kc">−74 838 Kč</span></span><span>✦</span><span>Stagflace <span data-k="risk/res/stress_tests/6/pnl_czk" data-f="kc">−73 915 Kč</span></span><span>✦</span></div></div>
+      <div class="story" id="kz-story">
         <div class="term-card stage">
           <div class="cap"><span id="chapL">kapitola 1 ze 4</span><b id="chapT">celé období</b></div>
           <canvas id="btc" style="width:100%;height:380px;display:block" aria-label="Backtest: denní výnosy portfolia, hranice VaR a dny, kdy byla překročena"></canvas>
@@ -813,7 +837,8 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
         <div class="term-card"><ul class="feed" id="feed" aria-live="off"></ul></div>
       </div>
 
-      <div class="sec">
+      <p class="caption rv">Krize se nedá předpovědět. <span class="k">Dá se ale</span> <span class="hl">nacvičit.</span></p>
+      <div class="sec mband amber" id="kz-toy">
         <span class="eyebrow">Hračka · namíchej krizi</span>
         <h2>Ty jsi trh</h2>
         <p class="lead">Posuň, o kolik spadnou akcie, dluhopisy, zlato a koruna. Nebo vyber hotový scénář z modelu. Ztráta se počítá na dnešních vahách.</p>
@@ -833,7 +858,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
         </div>
       </div>
 
-      <div class="sec">
+      <div class="sec mband sky">
         <span class="eyebrow">Monte Carlo · 20 000 simulací</span>
         <h2>Za rok dopředu</h2>
         <p class="lead">Simulace se Studentovým t-rozdělením, které počítá s tlustými chvosty. Výnosy pocházejí ze silného období 2020–2026, takže je spíš optimistická. Dlouhodobý výhled modelového portfolia akcií je v <a href="#simulace">Simulaci</a>.</p>
@@ -844,6 +869,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
           <div class="r"><span>Šance na ztrátu</span><b class="gH" data-k="risk/res/mc_one_year_prob_loss" data-f="pp">13 %</b><small>že portfolio za rok skončí v mínusu</small></div>
         </div>
       </div>
+      <a class="nextc htile" href="#nemovitosti/kalkulacka" data-scroll="byt-model"><span class="nn">03 / 03 · Další</span><b class="sweep">Investiční byt →</b><span>Byt vypadá jako jistota. Porovnej ho za 10 let se stejnými penězi v ETF.</span></a>
     </section>
 
     <!-- REBALANCOVÁNÍ (stránka rebalancer/ ze fin-agent build.py, vložená bez vlastní lišty) -->
@@ -963,17 +989,22 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
       <div class="card" style="margin-top:18px"><div class="ch"><h2>Uložené varianty</h2><button class="btn" type="button" id="k-save">Uložit tuto variantu</button></div><div class="scen-list" id="k-scen"></div></div>
           <!-- PODROBNÝ MODEL BYTU (model/riziko.js, přepis model/kod/nemovitosti/kalkulacka.py) -->
       <div class="mpt" id="byt-model">
-        <div class="sec" style="margin-top:44px">
-          <span class="eyebrow">Krok 2 · byt vs. ETF za 10 let</span>
-          <h2>Vyplatí se byt víc než stejné peníze v ETF?</h2>
-          <p class="lead">Kalkulačka nahoře ukáže výnos v prvním roce. Tady je celých 10 let: hypotéka s refixací, provozní náklady, daň z nájmu (paušál vs. odpisy), prodej po 10 letech a srovnání se stejnými penězi v ETF. Vzorový byt: novostavba 2+kk, 55 m², Brno. Cena 144 600 Kč/m² (Trikaya, Q2 2026), nájem 421 Kč/m² (Deloitte, Q3 2026), hypotéka 6,03 % na 5 let (Hypoindex, 11/2026), LTV 70 % podle ČNB.</p>
-          <div class="res kpis">
-            <div class="r"><span>Cash flow / měsíc</span><b class="gL" data-k="byt/res/monthly_cash_flow_y1" data-f="kc">−14 503 Kč</b><small>1. rok, po dani</small></div>
-            <div class="r"><span>IRR s hypotékou</span><b data-k="byt/res/irr_levered" data-f="pct2">4,46 %</b><small>bez hypotéky <span data-k="byt/res/irr_unlevered" data-f="pct2">5,32 %</span></small></div>
-            <div class="r"><span>DSCR</span><b class="gL" data-k="byt/res/dscr_y1" data-f="d2">0,57</b><small>nájem pokryje 57 % splátky</small></div>
-            <div class="r"><span>Hrubý výnos</span><b data-k="byt/res/gross_yield" data-f="pct2">3,49 %</b><small>čistý <span data-k="byt/res/net_yield" data-f="pct2">2,80 %</span></small></div>
+        <div class="hero mhero byt" style="--h1:#7A2E0B;--h2:#FF7A3D" data-mark="10 let">
+          <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+          <span class="eyebrow trk">03 / 03 · Krok 2 · byt vs. ETF za 10 let</span>
+          <h2 class="mh">Byt, nebo ETF? Pusť je proti sobě.</h2>
+          <p>Kalkulačka nahoře ukáže výnos v prvním roce. Tady je celých 10 let: hypotéka s refixací, provozní náklady, daň z nájmu (paušál vs. odpisy), prodej po 10 letech a srovnání se stejnými penězi v ETF. Vzorový byt: novostavba 2+kk, 55 m², Brno. Cena 144 600 Kč/m² (Trikaya, Q2 2026), nájem 421 Kč/m² (Deloitte, Q3 2026), hypotéka 6,03 % na 5 let (Hypoindex, 11/2026), LTV 70 % podle ČNB.</p>
+          <div class="cta"><button class="btn-p mag" type="button" data-go="byt-race">Pustit závod ↓</button><button class="btn-g mag" type="button" data-go="byt-toy">Změnit byt ↓</button></div>
+          <div class="hstats kpis">
+            <div><b class="shf" data-k="byt/res/monthly_cash_flow_y1" data-f="kc">−14 503 Kč</b><span>Cash flow měsíčně, 1. rok po dani</span></div>
+            <div><b class="shf" data-k="byt/res/irr_levered" data-f="pct2">4,46 %</b><span>IRR s hypotékou, bez ní <span data-k="byt/res/irr_unlevered" data-f="pct2">5,32 %</span></span></div>
+            <div><b class="shf" data-k="byt/res/dscr_y1" data-f="d2">0,57</b><span>DSCR: nájem pokryje 57 % splátky</span></div>
+            <div><b class="shf" data-k="byt/res/gross_yield" data-f="pct2">3,49 %</b><span>Hrubý výnos, čistý <span data-k="byt/res/net_yield" data-f="pct2">2,80 %</span></span></div>
           </div>
-          <div class="two">
+        </div>
+        <p class="caption rv">Byt vypadá jako jistota. Za 10 let ale <span class="k">doplatíš z vlastní kapsy</span> <span class="hl">1,4 mil. Kč.</span></p>
+        <div class="sec mband peach" style="margin-top:0">
+          <div class="two" id="byt-toy" style="margin-top:0">
             <div class="card">
               <div class="ch"><h2>Tvůj byt</h2><small>stres test</small></div>
               <div class="presets" id="flatSeg" role="group" aria-label="Stres test"><button type="button" data-s="nic" aria-pressed="true">Bez stresu</button><button type="button" data-s="sazba" aria-pressed="false">Úrok +2 p. b.</button><button type="button" data-s="najem" aria-pressed="false">Nájem −10 %</button><button type="button" data-s="prazdno" aria-pressed="false">3 měsíce prázdný</button><button type="button" data-s="cena" aria-pressed="false">Cena −15 %</button></div>
@@ -996,6 +1027,12 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
             <div class="chart" id="eqChart" style="height:300px"></div>
             <p class="note" style="padding:8px 0 0">ETF dostane stejnou hotovost i každý měsíční doplatek, takže obě cesty stojí investora stejně. Výnos ETF je po srážkové dani z dividend, prodej se daní podle časového testu 3 roky.</p>
           </div>
+          <div class="term-card race" id="byt-race" style="margin-top:18px">
+            <div class="ch"><h2>Závod na 10 let</h2><small>tvůj byt z posuvníků vs. stejné peníze v ETF</small></div>
+            <div class="rc-year"><span>rok</span><b id="rcY">0</b></div>
+            <div class="lanes" id="rcL"></div>
+            <div class="rc-foot"><button class="btn-p mag" type="button" id="rcGo">▶ Pustit závod</button><p id="rcW" aria-live="polite">Změň byt posuvníky nahoře a pusť závod znovu.</p></div>
+          </div>
         </div>
 
         <div class="sec">
@@ -1009,7 +1046,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
           </div>
         </div>
 
-        <div class="sec">
+        <div class="sec mband mint">
           <span class="eyebrow">Citlivost</span>
           <h2>Cena vs. nájem</h2>
           <p class="lead">IRR podle kupní ceny (řádky) a nájmu (sloupce). Zelené buňky překonají požadovaný výnos 6 %, korálové ne. Najeď na buňku.</p>
@@ -1042,6 +1079,12 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
               <p class="hint">Technický stav, právní rizika a financování najdeš v <a href="#nemovitosti/checklist">checklistu před koupí</a>.</p>
             </div>
           </div>
+        </div>
+        <div class="fband blue rv mfinal">
+          <span class="eyebrow" style="color:#fff">Konec série · 3 / 3</span>
+          <h2>Než podepíšeš, <span class="outline">spočítej si to.</span></h2>
+          <p>Riziko portfolia, krize i byt počítá stejný model z veřejných dat. Žádná rada, jen čísla, která si můžeš sám přepočítat.</p>
+          <div class="cta"><button class="btn-p mag burst" type="button" data-go="byt-toy">Zkusit jiný byt ↑</button><a class="btn-g mag" href="#nemovitosti/checklist">Checklist před koupí →</a><a class="btn-g mag" href="#riziko">Znovu od rizika ↺</a></div>
         </div>
       </div>
     </section>
@@ -1335,7 +1378,7 @@ let RZ=null;
 function loadRiziko(){
   if(RZ)return;RZ=1;
   const add=(src,next)=>{const s=document.createElement("script");s.src=src;s.onload=next||null;s.onerror=()=>toast("Model rizika se nepodařilo načíst");document.body.append(s)};
-  add("model/data.js",()=>add("model/riziko.js"));
+  add("model/data.js",()=>add("model/riziko.js",()=>add("model/mptfx.js")));
 }
 /* Rebalancování: stránka rebalancer/ ve vložení, výška podle obsahu */
 function loadRebal(){
@@ -2017,7 +2060,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   e.target.querySelectorAll(".outline").forEach(o=>o.classList.add("in"));io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(n=>io.observe(n));
 
-window.FX={play(v){if(!v||RM)return;v.querySelectorAll(".split").forEach(h=>{h.classList.remove("go");void h.offsetWidth;h.classList.add("go")})},shuffle};
+window.FX={play(v){if(!v||RM)return;v.querySelectorAll(".split").forEach(h=>{h.classList.remove("go");void h.offsetWidth;h.classList.add("go")})},shuffle,coins:(x,y)=>coins(x,y)};
 FX.play(document.querySelector(".view:not([hidden])"));
 
 /* kurzorová záře, čtecí lišta, parallax blobů */

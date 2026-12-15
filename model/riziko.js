@@ -397,7 +397,7 @@ if (typeof D !== 'undefined') {
       const lev = simulate(cfg, stress[st], false);
       el('fLev').textContent = v.ltv === 0 ? 'Bez hypotéky, páka se nepočítá.' : (r.irr > lev.irr ? `Páka pomáhá: +${CZ((r.irr - lev.irr) * 100, 2)} p. b.` : `Páka škodí: ${CZ((r.irr - lev.irr) * 100, 2)} p. b. (úrok je vyšší než výnos bytu)`);
       eqO.series = [{v: [r.own, ...r.equity].map(x => x / 1e6), c: '#ff5a4e', name: 'Byt (hodnota − dluh)', w: 3}, {v: [r.own, ...e7.path].map(x => x / 1e6), c: '#00b86b', name: 'ETF 7 % ročně'}, {v: [r.own, ...eh.path].map(x => x / 1e6), c: '#2f5bff', name: `ETF ${pct(D.byt.sp500 * 100)} (2020–2026)`, dash: 1}];
-      drawEq();
+      drawEq(); window.MPT_EQ = eqO.series; dispatchEvent(new Event('mpt:eq'));
     }, RM ? 0 : 80);
   }
   upd();
