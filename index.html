@@ -603,7 +603,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
     <a href="#temata" data-v="temata"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg><span class="t">Tržní témata</span><small>9</small></a>
     <a href="#simulace" data-v="simulace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/></svg><span class="t">Simulace</span></a>
     <a href="#pravidla" data-v="pravidla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4Z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg><span class="t">Pravidla</span></a>
-    <a href="#riziko" data-v="riziko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M3 21h18"/></svg><span class="t">Riziko portfolia</span></a>
+    <a href="#riziko" data-v="riziko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M3 21h18"/></svg><span class="t">Riziko vzorového milionu</span></a>
     <a href="#krize" data-v="krize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg><span class="t">Krize a stres testy</span></a>
     <details class="cgrp" id="cgrp"><summary class="subl">Skupiny akcií a Fed</summary>
     <div class="cats" id="cats"></div>
@@ -730,7 +730,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
           <div>
             <span class="eyebrow trk">01 / 03 · Akcie · riziko</span>
             <h1>Jeden špatný den. Kolik tě bude stát?</h1>
-            <p>Vzorové portfolio za 1 000 000 Kč ze šesti aktiv: americké a evropské akcie, ČEZ, Komerční banka, dluhopisy a zlato. 1 505 obchodních dní, všechno přepočtené na koruny. Value at Risk (VaR) říká, kolik se ztratí v nejhorším 1 % dní.</p>
+            <p>Vzorový milion: portfolio za 1 000 000 Kč ze šesti aktiv (americké a evropské akcie, ČEZ, Komerční banka, dluhopisy a zlato). Není to Modelové portfolio štítu, jen ukázka, jak se měří riziko. 1 505 obchodních dní, všechno přepočtené na koruny. Value at Risk (VaR) říká, kolik se ztratí v nejhorším 1 % dní.</p>
             <div class="cta"><button class="btn-p mag" type="button" data-go="riz-toy">Postav si portfolio ↓</button><a class="btn-g mag" href="#krize">Kdy model selhal →</a></div>
           </div>
           <div class="pulse"><div class="cap"><span>Puls portfolia · skutečné dny</span><b id="pulseD">den –</b></div>
@@ -1071,7 +1071,7 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
         <div class="fband blue rv mfinal">
           <span class="eyebrow" style="color:#fff">Konec série · 3 / 3</span>
           <h2>Než podepíšeš, <span class="outline">spočítej si to.</span></h2>
-          <p>Riziko portfolia, krize i byt počítá stejný model z veřejných dat. Žádná rada, jen čísla, která si můžeš sám přepočítat.</p>
+          <p>Riziko vzorového milionu, krize i byt počítá stejný model z veřejných dat. Žádná rada, jen čísla, která si můžeš sám přepočítat.</p>
           <div class="cta"><button class="btn-p mag burst" type="button" data-go="byt-toy">Zkusit jiný byt ↑</button><a class="btn-g mag" href="#nemovitosti/checklist">Checklist před koupí →</a><a class="btn-g mag" href="#riziko">Znovu od rizika ↺</a></div>
         </div>
       </div>
@@ -1274,9 +1274,9 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
       </div>
           <div class="mpt">
         <div class="sec">
-          <span class="eyebrow">Riziko portfolia, krize a byt</span>
+          <span class="eyebrow">Riziko vzorového milionu, krize a byt</span>
           <h2>Jak počítají modely v Pythonu</h2>
-          <p class="lead">Stránky <a href="#riziko">Riziko portfolia</a>, <a href="#krize">Krize a stres testy</a> a podrobný model v <a href="#nemovitosti/kalkulacka">kalkulačce bytu</a> stojí na dvou modelech v Pythonu: 1 505 dní dat a 15 testů. Hračky na webu je přepočítávají v prohlížeči a samy kontrolují, že sedí s Pythonem.</p>
+          <p class="lead">Stránky <a href="#riziko">Riziko vzorového milionu</a>, <a href="#krize">Krize a stres testy</a> a podrobný model v <a href="#nemovitosti/kalkulacka">kalkulačce bytu</a> stojí na dvou modelech v Pythonu: 1 505 dní dat a 15 testů. Hračky na webu je přepočítávají v prohlížeči a samy kontrolují, že sedí s Pythonem.</p>
           <div class="res methods">
             <div class="r"><span>📊</span><b>Historická simulace</b><p>Skutečné denní zisky a ztráty seřazené od nejhorší. VaR 99 % je hranice nejhoršího 1 % dní, Expected Shortfall jejich průměr.</p></div>
             <div class="r"><span>🔔</span><b>Normální model</b><p>Předpokládá Gaussovu křivku s odhadnutými průměry a kovariancemi. Rychlý, ale tlusté chvosty podcení asi o 20 %.</p></div>
@@ -1359,7 +1359,7 @@ let INV=null,CFG=null;
 const VIEWS=["domu","prehled","akcie","portfolio","temata","simulace","riziko","krize","pravidla","investice","invtab","nem-prehled","nem-kalk","nem-metodika","nem-fin","nem-check","aut-prehled","aut-kalk","aut-metodika","aut-check","zaj"];
 const NEMSUB={"":"nem-prehled","trh":"invtab","kalkulacka":"nem-kalk","jak-nakupovat":"nem-metodika","financovani":"nem-fin","checklist":"nem-check"};
 const AUTSUB={"":"aut-prehled","trh":"invtab","kalkulacka":"aut-kalk","jak-nakupovat":"aut-metodika","checklist":"aut-check"};
-const TITLES={domu:"Domů",prehled:"Přehled akcií",akcie:"Akcie",portfolio:"Modelové portfolio",temata:"Tržní témata",simulace:"Simulace",riziko:"Riziko portfolia",krize:"Krize a stres testy",pravidla:"Pravidla",investice:"Další investice","nem-prehled":"Nemovitosti","nem-kalk":"Kalkulačka výnosu","nem-metodika":"Jak nakupovat nemovitosti","nem-fin":"Financování 2026","nem-check":"Checklist před koupí","aut-prehled":"Auta","aut-kalk":"Kalkulačka nákladů auta","aut-metodika":"Jak koupit veterána","aut-check":"Checklist prohlídky auta",zaj:"Zajímavosti"};
+const TITLES={domu:"Domů",prehled:"Přehled akcií",akcie:"Akcie",portfolio:"Modelové portfolio",temata:"Tržní témata",simulace:"Simulace",riziko:"Riziko vzorového milionu",krize:"Krize a stres testy",pravidla:"Pravidla",investice:"Další investice","nem-prehled":"Nemovitosti","nem-kalk":"Kalkulačka výnosu","nem-metodika":"Jak nakupovat nemovitosti","nem-fin":"Financování 2026","nem-check":"Checklist před koupí","aut-prehled":"Auta","aut-kalk":"Kalkulačka nákladů auta","aut-metodika":"Jak koupit veterána","aut-check":"Checklist prohlídky auta",zaj:"Zajímavosti"};
 let ZSEL=null;
 /* Riziko portfolia, Krize, podrobný model bytu: model/riziko.js + data model/data.js, načtou se jednou při prvním otevření */
 let RZ=null;
