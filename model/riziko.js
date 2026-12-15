@@ -1,4 +1,9 @@
-/* Finance projekty: sdílený skript všech stránek. Moduly, jejichž prvek na stránce není, tiše skončí. */
+/* Riziko portfolia, Krize a podrobný model bytu uvnitř Investičního štítu.
+   Přepis Python modelů z model/kod (portfolio_risk.py, nemovitosti/kalkulacka.py); data z model/data.js (window.RIZIKO_D).
+   Štít skript načte jednou, když se poprvé otevře stránka #riziko, #krize nebo #nemovitosti/kalkulacka.
+   Moduly hledají své prvky podle id; grafy se překreslí samy, jakmile se jejich stránka zobrazí (ResizeObserver). */
+(function () {
+const D = window.RIZIKO_D;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
 // shortcut: chybějící prvek vrátí prázdný div, moduly jiných stránek tak nic nedělají; při větším webu rozdělit app.js po stránkách
@@ -16,45 +21,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 const NAMES = {SPY: 'Americké akcie', VGK: 'Evropské akcie', CEZ: 'ČEZ', KOMB: 'Komerční banka', AGG: 'Dluhopisy USA', GLD: 'Zlato'};
 const ACOL = {SPY: '#2f5bff', VGK: '#7a5cff', CEZ: '#00b86b', KOMB: '#ff5a4e', AGG: '#8aa0b8', GLD: '#e8b400'};
 
-/* ================= sdílené efekty ================= */
-
 /* čísla v textu z dat modelů: data-k="risk.res.max_drawdown" data-f="pct100" */
 const FMT = {kc: v => kc(v), kcneg: v => kc(-v), pct100: v => pct(v * 100), pct2: v => pct(v * 100, 2), x: v => v + '×', n: v => CZ(v), d2: v => CZ(v, 2), pp2: v => minus(v, CZ(Math.abs(v), 2)) + ' p. b.', pp: v => CZ(v * 100, 0) + ' %'};
 if (typeof D !== 'undefined') $$('[data-k]').forEach(el => { const v = el.dataset.k.split('/').reduce((o, k) => o?.[k], D); if (v != null) el.textContent = FMT[el.dataset.f || 'n'](v); });
-
-/* kawai: blur-in / flip-in po písmenkách (aria-label drží celý text) */
-$$('.split').forEach(el => {
-  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-  let i = 0;
-  const wrap = node => [...node.childNodes].forEach(ch => {
-    if (ch.nodeType !== 3) return wrap(ch);
-    const frag = document.createDocumentFragment();
-    ch.textContent.split(/(\s+)/).forEach(part => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) { frag.append(' '); return; }
-      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-      [...part].forEach(c => { const s = document.createElement('span'); s.className = 'c'; s.style.setProperty('--i', i++); s.textContent = c; w.append(s); });
-      frag.append(w);
-    });
-    ch.replaceWith(frag);
-  });
-  wrap(el);
-});
-
-/* kawai: typewriter s měnícími se slovy (data-words odděleno |) */
-(function typer() {
-  const el = document.getElementById('typed'); if (!el) return;
-  const words = el.dataset.words.split('|');
-  if (RM) { el.textContent = words[0]; return; }
-  let w = 0, n = 0, del = false;
-  (function tick() {
-    n += del ? -1 : 1; el.textContent = words[w].slice(0, n);
-    let wait = del ? 35 : 75;
-    if (!del && n === words[w].length) { del = true; wait = 1700; }
-    else if (del && n === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
-    setTimeout(tick, wait);
-  })();
-})();
 
 /* kawai: shuffle / binary decode čísel */
 function shuffle(el) {
@@ -76,188 +45,10 @@ function slot(el, txt) {
   el.innerHTML = [...txt].map((c, i) => `<span class="slot" style="--i:${i}" aria-hidden="true">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
 }
 
-/* objevení při scrollu */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const t = e.target;
-  t.classList.add('in', 'go');
-  t.querySelectorAll('[data-shuffle]').forEach(shuffle);
-  if (t.matches('[data-shuffle]')) shuffle(t);
-  io.unobserve(t);
-}), {threshold: .15});
-function observe(root = document) { root.querySelectorAll('.reveal,.split,[data-shuffle]').forEach(el => io.observe(el)); }
-observe();
-$$('[data-auto]').forEach(el => el.classList.add('go'));
-
-/* progress čtení + parallax blobů */
-const blobs = $$('.blob'), onScroll = [];
-let ticking = false;
-addEventListener('scroll', () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    $('#progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    if (!RM) blobs.forEach(b => { const r = b.parentElement.getBoundingClientRect(); b.style.transform = `translateY(${r.top * +b.dataset.speed}px)`; });
-    onScroll.forEach(f => f());
-    ticking = false;
-  });
-}, {passive: true});
-
-/* záře za kurzorem, magnetická tlačítka, 3D tilt + spotlight */
-if (FINE && !RM) {
-  const glow = $('#glow');
-  addEventListener('pointermove', e => { glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, {passive: true});
-  $$('.mag').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-  $$('.tilt').forEach(c => {
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px');
-      c.style.transform = `rotateX(${(y / r.height - .5) * -9}deg) rotateY(${(x / r.width - .5) * 11}deg) translateY(-4px)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  });
-}
-
-/* částice: jiskry po kliknutí (originkit click effects), konfety, ohňostroj */
-const FX = [], COLS = ['#2f5bff', '#00b86b', '#ffd23f', '#ff5a4e', '#c9b8ff'];
-let fxRun = false;
-function fxLoop() {
-  const c = $('#fx'); if (!c.getContext) return;
-  const ctx = c.getContext('2d');
-  if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight; }
-  ctx.clearRect(0, 0, c.width, c.height);
-  for (let i = FX.length - 1; i >= 0; i--) {
-    const p = FX[i];
-    p.vy += p.g; p.vx *= p.drag; p.vy *= p.drag; p.x += p.vx; p.y += p.vy; p.life -= p.decay; p.r += p.vr;
-    if (p.life <= 0 || p.y > c.height + 30) { FX.splice(i, 1); continue; }
-    ctx.globalAlpha = Math.min(1, p.life); ctx.fillStyle = p.c;
-    if (p.kind === 'conf') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
-    else if (p.kind === 'coin') { ctx.beginPath(); ctx.ellipse(p.x, p.y, p.s * Math.abs(Math.cos(p.r)) + .5, p.s, 0, 0, 7); ctx.fill(); }
-    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.s * p.life, 0, 7); ctx.fill(); }
-  }
-  ctx.globalAlpha = 1;
-  if (FX.length) requestAnimationFrame(fxLoop); else fxRun = false;
-}
-function emit(list) { if (RM) return; FX.push(...list); if (FX.length > 900) FX.splice(0, FX.length - 900); if (!fxRun) { fxRun = true; requestAnimationFrame(fxLoop); } }
-const part = o => ({vx: 0, vy: 0, g: 0, drag: 1, life: 1, decay: .02, r: 0, vr: 0, s: 3, kind: 'dot', c: COLS[Math.random() * 5 | 0], ...o});
-function confetti(x = innerWidth / 2, y = innerHeight / 2) {
-  emit(Array.from({length: 140}, (_, i) => part({x, y, kind: i % 4 ? 'conf' : 'coin', vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, g: .45, drag: .99, decay: .006, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4, s: 6 + Math.random() * 6, c: i % 4 ? COLS[i % 5] : '#ffd23f'})));
-}
-function burst(x, y, n = 12, speed = 4.5) {
-  emit(Array.from({length: n}, (_, i) => { const a = i / n * 6.283 + Math.random() * .3, v = speed * (.6 + Math.random() * .6); return part({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: .92, decay: .035, s: 2.6, c: COLS[i % 5]}); }));
-}
-addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || e.isPrimary) burst(e.clientX, e.clientY); }, {passive: true});
-$$('.hero .btn.primary').forEach(b => b.addEventListener('click', e => confetti(e.clientX, e.clientY)));
-
-/* vlna po kliknutí na tlačítko (21st water ripple) */
-document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.btn'); if (!b || RM) return;
-  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
-  s.className = 'rip'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  b.append(s); setTimeout(() => s.remove(), 700);
-});
-
-/* sdílení s ohňostrojem */
-$('#share').addEventListener('click', async e => {
-  confetti(e.clientX, e.clientY);
-  const url = location.href.split('#')[0];
-  try {
-    if (navigator.share) { await navigator.share({title: document.title, url}); $('#shared').textContent = '🎉 Díky za sdílení!'; }
-    else { await navigator.clipboard.writeText(url); $('#shared').textContent = '✓ Odkaz zkopírován, pošli ho dál!'; }
-  } catch { $('#shared').textContent = url; }
-});
-
-/* kopírovací tlačítka (data-copy = id prvku s textem) */
-$$('[data-copy]').forEach(b => b.addEventListener('click', async e => {
-  const txt = document.getElementById(b.dataset.copy).textContent.trim(), old = b.textContent;
-  try { await navigator.clipboard.writeText(txt); b.textContent = '✓ Zkopírováno'; burst(e.clientX, e.clientY, 18, 6); }
-  catch { b.textContent = 'Označ text a zkopíruj ručně'; }
-  setTimeout(() => { b.textContent = old; }, 1800);
-}));
-
-/* tmavý / světlý režim s animací */
-(function theme() {
-  const b = $('#theme'), root = document.documentElement;
-  const set = t => { root.dataset.theme = t; b.textContent = t === 'dark' ? '☀️' : '🌙'; b.setAttribute('aria-label', t === 'dark' ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'); };
-  let t = 'light'; try { t = localStorage.getItem('theme') || 'light'; } catch {}
-  set(t);
-  b.addEventListener('click', e => {
-    t = root.dataset.theme === 'dark' ? 'light' : 'dark'; set(t);
-    try { localStorage.setItem('theme', t); } catch {}
-    burst(e.clientX, e.clientY, 20, 6);
-  });
-})();
-
-/* menu ☰ */
-(function menu() {
-  const b = document.querySelector('.menu-btn'), nav = document.getElementById('nav'); if (!b) return;
-  b.addEventListener('click', () => { const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? '✕' : '☰'; });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) b.click(); });
-})();
-
-/* šipky ← → mezi stránkami (ne v polích formuláře) */
-addEventListener('keydown', e => {
-  if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
-  const a = document.querySelector(e.key === 'ArrowRight' ? '[data-key=next]' : e.key === 'ArrowLeft' ? '[data-key=prev]' : null);
-  if (a) location.href = a.href;
-});
-/* přerušený přechod mezi stránkami není chyba */
-const quiet = vt => vt && [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {}));
-addEventListener('pageswap', e => quiet(e.viewTransition));
-addEventListener('pagereveal', e => quiet(e.viewTransition));
-
-/* intro: číslo naběhne na „1 000 000 Kč“ (jen 1× za relaci, jde přeskočit) */
-(function intro() {
-  const el = document.getElementById('intro');
-  if (!el || !document.documentElement.classList.contains('intro')) { el && el.remove(); return; }
-  const n = document.getElementById('introN'), t0 = performance.now(), dur = 1100;
-  let done = false;
-  const finish = () => {
-    if (done) return; done = true;
-    try { sessionStorage.setItem('introSeen', '1'); } catch {}
-    n.textContent = '1 000 000';
-    el.classList.add('out');
-    setTimeout(() => { el.remove(); document.documentElement.classList.remove('intro'); }, 700);
-  };
-  (function tick(now) { if (done) return; const p = Math.min(1, (now - t0) / dur); n.textContent = CZ(Math.round((1 - (1 - p) ** 3) * 1e6)); p < 1 ? requestAnimationFrame(tick) : finish(); })(t0);
-  el.addEventListener('click', finish);
-  addEventListener('keydown', finish, {once: true});
-})();
-
-/* marquee reaguje na rychlost scrollu (21st scroll velocity) */
-(function velocity() {
-  const tracks = $$('.marquee .track'); if (!tracks.length || RM) return;
-  const st = tracks.map((t, i) => ({t, x: 0, dir: i % 2 ? 1 : -1}));
-  let lastY = scrollY, v = 0, vis = true;
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(tracks[0].closest('.mqwrap'));
-  tracks.forEach(t => { t.style.animation = 'none'; });
-  (function f() {
-    if (vis) {
-      const dy = scrollY - lastY; lastY = scrollY;
-      v += (clamp(dy, -60, 60) - v) * .1;
-      for (const o of st) {
-        const half = o.t.scrollWidth / 2;
-        o.x += o.dir * (1.1 + Math.abs(v) * .5);
-        if (o.x < -half) o.x += half; if (o.x > 0) o.x -= half;
-        o.t.style.transform = `translateX(${o.x}px) skewX(${v * -.35}deg)`;
-      }
-    }
-    requestAnimationFrame(f);
-  })();
-})();
-$$('.marquee .track').forEach(t => { t.innerHTML += t.innerHTML; });
-
-/* patička: wordmark se rozsvítí pod myší */
-$$('.wordmark').forEach(w => w.parentElement.addEventListener('pointermove', e => {
-  const r = w.getBoundingClientRect(); w.style.setProperty('--x', e.clientX - r.left + 'px'); w.style.setProperty('--y', e.clientY - r.top + 'px');
-}));
 
 /* jezdce: vyplněná dráha */
 function rangeFill(inp) { inp.style.setProperty('--p', (inp.value - inp.min) / (inp.max - inp.min) * 100 + '%'); }
-$$('input[type=range]').forEach(i => { rangeFill(i); i.addEventListener('input', () => rangeFill(i)); });
+$$('.mpt input[type=range]').forEach(i => { rangeFill(i); i.addEventListener('input', () => rangeFill(i)); });
 
 /* tooltip */
 function tipEl() { let t = document.getElementById('tip'); if (!t) { t = document.createElement('div'); t.id = 'tip'; t.className = 'tip'; t.setAttribute('role', 'status'); document.body.append(t); } return t; }
@@ -303,58 +94,6 @@ function lineChart(el, o) {
   return draw;
 }
 
-/* ================= fin-agent: pixelový robot + terminál s agentem ================= */
-const ROBOT_MAP = ['.......BB.......', '.......BB.......', '.......SS.......', '...HHHHHHHHHH...', '..HHHHHHHHHHHh..', '.KHVVVVVVVVVVhK.', '.KHVVVVVVVVVVhK.', '.KHVVVVVVVVVVhK.', '..HVVVVVVVVVVh..', '..HHHHHHHHHHHh..',
-  '..HHHMmMmMmHHh..', '...HHHHHHHHhh...', '......NNNN......', '...TTTTTTTTTt...', '..TTTTTTTTTTTt..', '..TTCCCCTTGTTt..', '..TTCCCCTTrTTt..', '..TTTTTTTTTTTt..', '...TTTTTTTTTt...', '....LL....LL....', '...FFF....FFF...'];
-const ROBOT_COL = {B: '#ff4d6d', S: '#9aa3ad', H: '#f5a524', h: '#c97f12', K: '#9aa3ad', V: '#17191d', M: '#3a2608', m: '#8a5d16', N: '#9aa3ad', T: '#f5a524', t: '#c97f12', C: '#57f0ff', G: '#3ddc84', r: '#ff4d6d', L: '#9aa3ad', F: '#5d636b', A: '#c97f12'};
-function robotSVG() {
-  const px = (x, y, c) => `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
-  let body = '', bulb = '';
-  ROBOT_MAP.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '.') return; if (ch === 'B') bulb += px(x, y, ROBOT_COL.B); else body += px(x, y, ROBOT_COL[ch]); }));
-  const arm = pts => pts.map(([x, y], i) => px(x, y, i === pts.length - 1 ? '#5d636b' : ROBOT_COL.A)).join('');
-  const eyesO = [[4, 6], [5, 6], [4, 7], [5, 7], [10, 6], [11, 6], [10, 7], [11, 7]].map(([x, y]) => px(x, y, '#57f0ff')).join('') + px(4, 6, '#c9fbff') + px(10, 6, '#c9fbff');
-  const eyesC = [[4, 7], [5, 7], [10, 7], [11, 7]].map(([x, y]) => px(x, y, '#57f0ff')).join('');
-  return `<svg class="robot" viewBox="-0.5 -0.5 17 22" shape-rendering="crispEdges" role="img" aria-label="Pixelový robot, klikni a zamává"><g><g class="bulb">${bulb}</g>${body}` +
-    `<g class="arm-r">${arm([[14, 14], [15, 15], [15, 16], [15, 17]])}</g><g class="arm-l">${arm([[1, 14], [0, 15], [0, 16], [0, 17]])}</g>` +
-    `<g class="arm-w" style="display:none">${arm([[14, 14], [15, 13], [15, 12], [15, 11]])}</g>` +
-    `<g class="eyes"><g class="eo">${eyesO}</g><g class="ec" style="display:none">${eyesC}</g></g></g></svg>`;
-}
-function wakeRobots() {
-  const bots = $$('svg.robot');
-  bots.forEach(svg => {
-    const q = s => svg.querySelector(s), eo = q('.eo'), ec = q('.ec'), aw = q('.arm-w'), ar = q('.arm-r');
-    const blink = () => { eo.style.display = 'none'; ec.style.display = ''; setTimeout(() => { eo.style.display = ''; ec.style.display = 'none'; }, 140); setTimeout(blink, 2600 + Math.random() * 3200); };
-    if (!RM) setTimeout(blink, 1200 + Math.random() * 2000);
-    svg.wave = () => { if (svg.waving) return; svg.waving = 1; let n = 0; const f = () => { const up = n % 2 === 0; aw.style.display = up ? '' : 'none'; ar.style.display = up ? 'none' : ''; if (++n < 6) setTimeout(f, 220); else svg.waving = 0; }; f(); };
-    svg.addEventListener('click', () => svg.wave());
-  });
-  if (FINE) addEventListener('pointermove', e => { for (const svg of bots) { const r = svg.getBoundingClientRect(); if (!r.width) continue;
-    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .33), d = Math.hypot(dx, dy) || 1;
-    svg.querySelector('.eyes').setAttribute('transform', `translate(${clamp(Math.round(dx / d * 1.4), -1, 1)} ${clamp(Math.round(dy / d * 1.2), -1, 1)})`); } }, {passive: true});
-}
-function agentRun(el, cfg) {
-  const act = cfg.activity.map(([t, s]) => `<div class="row"><span>${t}</span><span>${s}</span></div>`).join('');
-  el.innerHTML = `<div class="welcome"><span class="lbl">finance-agent v3.0</span><div class="l"><b>Vítej zpět!</b>${robotSVG()}<small>${cfg.meta}<br>${cfg.path}</small></div>` +
-    `<div class="r"><h4>Nedávná aktivita</h4><div>${act}<div class="dim">… /resume pro víc</div></div><h4>${cfg.newsTitle}</h4><div>${cfg.news.map(s => `<div>${s}</div>`).join('')}</div></div></div>` +
-    `<div class="tline"><span class="p">&gt;</span> <span class="typed"></span><span class="cursor"></span></div><div class="steps-t"></div><button type="button" class="replay">↻ Přehrát znovu</button>`;
-  const typed = el.querySelector('.typed'), steps = el.querySelector('.steps-t'), cur = el.querySelector('.cursor');
-  let run = 0;
-  const play = () => {
-    const id = ++run; typed.textContent = ''; steps.innerHTML = ''; cur.style.display = '';
-    let i = 0;
-    const type = () => { if (id !== run) return; i = Math.min(cfg.prompt.length, i + (RM ? cfg.prompt.length : 2)); typed.textContent = cfg.prompt.slice(0, i); if (i < cfg.prompt.length) setTimeout(type, 18); else { cur.style.display = 'none'; setTimeout(() => next(0), 400); } };
-    const next = k => {
-      if (id !== run || k >= cfg.steps.length) return;
-      const s = cfg.steps[k], d = document.createElement('div'); d.className = 'step';
-      d.innerHTML = `<div>${s.t}${s.bar ? `<div class="pbar"><span class="tr"><i></i></span><em>${s.bar[0]}</em><span style="color:#8e94a8">${s.bar[1]}</span></div>` : ''}${s.sub ? `<span class="sub">└ ${s.sub}</span>` : ''}</div>`;
-      steps.append(d); requestAnimationFrame(() => { d.classList.add('on'); const b = d.querySelector('.tr i'); if (b) setTimeout(() => { b.style.width = '100%'; }, 60); });
-      setTimeout(() => { d.classList.add('done'); next(k + 1); }, RM ? 0 : (s.bar ? 1200 : 700));
-    };
-    type();
-  };
-  el.querySelector('.replay').addEventListener('click', play);
-  const vio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); vio.disconnect(); } }, {threshold: .35}); vio.observe(el);
-}
 
 /* ================= finanční výpočty (přepis Python modelů) ================= */
 const Z99 = 2.3263478740408408;
@@ -438,7 +177,7 @@ function etfMirror(res, ret, drag, rate) {
 }
 
 /* samokontrola přepisu proti výsledkům Python modelů */
-if (typeof D !== 'undefined' && has('[data-check]')) {
+if (typeof D !== 'undefined') {
   const r = portRisk(R0.w), RR = R0.res.var_es;
   console.assert(Math.abs(r.hist - RR.hist_99_1d.VaR) < 1 && Math.abs(r.es - RR.hist_99_1d.ES) < 1 && Math.abs(r.param - RR.param_99_1d.VaR) < 1, 'VaR v JS nesedí s modelem', r);
   const crash = Object.entries(R0.hyp)[0][1], st = R0.res.stress_tests.find(x => x.scenario.startsWith('Equity crash'));
@@ -447,75 +186,6 @@ if (typeof D !== 'undefined' && has('[data-check]')) {
   console.assert(Math.abs(b.cf[0] / 12 - BR.monthly_cash_flow_y1) < 1 && Math.abs(b.irr - BR.irr_levered) < 1e-4 && Math.abs(etfMirror(b, .07, .002, .15).final - BR.etf.conservative.final_wealth) < 2, 'byt v JS nesedí s modelem', b);
 }
 
-/* ================= úvod ================= */
-
-/* 21st shader: mesh gradient v hero, reaguje na myš */
-(function mesh() {
-  const c = document.getElementById('mesh'); if (!c) return;
-  const gl = c.getContext('webgl', {antialias: false}); if (!gl) return;
-  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float dk;
-  vec3 blob(vec2 uv,vec2 p,vec3 col,float s){return col*exp(-dot(uv-p,uv-p)/s);}
-  void main(){vec2 uv=gl_FragCoord.xy/r;uv.x*=r.x/r.y;float a=r.x/r.y;
-    vec3 bg=mix(vec3(.984,.961,.902),vec3(.043,.063,.125),dk);
-    vec3 c=bg;
-    c+=blob(uv,vec2(a*.72+.12*sin(t*.21)+m.x*.15,.62+.10*cos(t*.17)+m.y*.15),vec3(-.55,-.35,.15),.09);
-    c+=blob(uv,vec2(a*.30+.14*cos(t*.19)-m.x*.1,.30+.12*sin(t*.23)),vec3(-.6,-.05,-.3),.08);
-    c+=blob(uv,vec2(a*.88+.08*sin(t*.31),.18+.06*cos(t*.27)-m.y*.1),vec3(.02,-.05,-.55),.05);
-    c+=blob(uv,vec2(a*.12+.06*cos(t*.13),.85+.05*sin(t*.29)),vec3(-.15,-.25,.1),.06);
-    float gr=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
-    gl_FragColor=vec4(clamp(c,0.,1.)+gr*.025,1.);}`;
-  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uM = U('m'), uD = U('dk');
-  const mo = {x: 0, y: 0, tx: 0, ty: 0};
-  addEventListener('pointermove', e => { mo.tx = e.clientX / innerWidth - .5; mo.ty = .5 - e.clientY / innerHeight; }, {passive: true});
-  let vis = true, dk = 0;
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !RM) requestAnimationFrame(f); }).observe(c);
-  const fit = () => { c.width = c.clientWidth * .5; c.height = c.clientHeight * .5; gl.viewport(0, 0, c.width, c.height); };
-  new ResizeObserver(() => { fit(); f(performance.now()); }).observe(c);
-  function f(now) {
-    mo.x += (mo.tx - mo.x) * .04; mo.y += (mo.ty - mo.y) * .04; dk += ((document.documentElement.dataset.theme === 'dark' ? 1 : 0) - dk) * .08;
-    gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, RM ? 6 : now / 1000); gl.uniform2f(uM, mo.x, mo.y); gl.uniform1f(uD, dk);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (vis && !RM) requestAnimationFrame(f);
-  }
-  fit(); requestAnimationFrame(f);
-})();
-
-/* originkit Coinburst Lattice: kostka z mincí, otáčí se, mince se vlní, jde tahat myší */
-(function coins() {
-  const c = document.getElementById('coins'); if (!c || !c.getContext) return;
-  const N = 6, P = [];
-  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) if (x % (N - 1) === 0 || y % (N - 1) === 0 || z % (N - 1) === 0) P.push([x / (N - 1) - .5, y / (N - 1) - .5, z / (N - 1) - .5, (x + y + z) % 3]);
-  const COL = [['#00b86b', '#7cf0b8'], ['#2f5bff', '#9fb6ff'], ['#ffd23f', '#fff1a8']];
-  let rx = -.5, ry = .6, vx = 0, vy = .004, drag = null, boost = 0;
-  c.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, rx, ry}; c.setPointerCapture(e.pointerId); boost = 1; });
-  c.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .01; rx = drag.rx + (e.clientY - drag.y) * .01; });
-  const end = () => { drag = null; }; c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
-  loop(c, (ctx, w, h, t) => {
-    if (!drag && !RM) { ry += vy + boost * .02; rx += Math.sin(t * .0003) * .0015; }
-    boost *= .96;
-    ctx.clearRect(0, 0, w, h);
-    const S = Math.min(w, h) * .46, cx = w / 2, cy = h / 2, cyy = Math.cos(ry), sy = Math.sin(ry), cxx = Math.cos(rx), sx = Math.sin(rx);
-    const pts = P.map(([x, y, z, k]) => {
-      const x1 = x * cyy - z * sy, z1 = x * sy + z * cyy, y1 = y * cxx - z1 * sx, z2 = y * sx + z1 * cxx, f = 2.6 / (2.6 + z2);
-      const flip = RM ? 1 : Math.cos(t * .002 - (x + y) * 3 + boost * 6);
-      return [cx + x1 * S * f, cy + y1 * S * f, z2, f, k, flip];
-    }).sort((a, b) => b[2] - a[2]);
-    for (const [px, py, z, f, k, flip] of pts) {
-      const r = S * .085 * f, rw = Math.max(1.2, r * Math.abs(flip)), [c1, c2] = COL[k], a = .55 + (.5 - z) * .5;
-      ctx.globalAlpha = clamp(a, .35, 1);
-      ctx.fillStyle = c1; ctx.beginPath(); ctx.ellipse(px, py, rw, r, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = c2; ctx.beginPath(); ctx.ellipse(px - rw * .18, py - r * .18, rw * .55, r * .55, 0, 0, 7); ctx.fill();
-      if (k === 2 && rw > r * .5) { ctx.fillStyle = '#7a5b00'; ctx.font = `700 ${r * .9}px \'General Sans\'`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Kč', px, py + r * .05); }
-    }
-    ctx.globalAlpha = 1;
-  });
-})();
 
 /* ================= 1 · riziko portfolia ================= */
 
@@ -763,18 +433,12 @@ let flatCF = -14503;
   el.querySelectorAll('[data-v]').forEach(d => { d.onpointermove = e => showTip(`<b>${d.dataset.l}</b><br>IRR ${pct(d.dataset.v * 100, 2)}<br>${d.dataset.v >= disc ? 'nad' : 'pod'} požadovaným výnosem 6 %`, e); d.onpointerleave = hideTip; });
 })();
 
-/* ================= 4 · o projektu ================= */
-$$('.flipc').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }));
-if (has('#agent') && typeof D !== 'undefined') agentRun($('#agent'), {
-  meta: 'Python 3 · numpy · scipy', path: '~/portfolio-risk-engine',
-  activity: [['dnes', 'backtest VaR 99 %'], ['dnes', 'byt v Brně'], ['včera', 'stress testy']],
-  newsTitle: 'Výsledky', news: [`VaR 99 %: ${kc(R0.res.var_es.hist_99_1d.VaR)}`, `byt: ${kc(D.byt.res.monthly_cash_flow_y1)} / měs.`],
-  prompt: 'python portfolio_risk.py && python nemovitosti/kalkulacka.py',
-  steps: [{t: 'Načítám ceny 6 aktiv a kurz USD/CZK', bar: [CZ(R0.res.observations) + ' dní', R0.res.period.map(czDate).join(' – ')]},
-    {t: `VaR 99 % historický: <u>${kc(R0.res.var_es.hist_99_1d.VaR)}</u>`, sub: `normální model jen ${kc(R0.res.var_es.param_99_1d.VaR)}`},
-    {t: `Backtest: ${R0.res.backtest_99.var_hist.exceptions} překročení z ${CZ(R0.res.backtest_99.var_hist.days)} dní`, sub: `Kupiec p = ${CZ(R0.res.backtest_99.var_hist.kupiec_p, 3)}`},
-    {t: `Byt: IRR ${pct(D.byt.res.irr_levered * 100, 2)} s hypotékou, ${pct(D.byt.res.irr_unlevered * 100, 2)} bez`, sub: 'záporná finanční páka'},
-    {t: 'Testy: 15 passed', sub: 'grafy a results.json v outputs/'}]
-});
-wakeRobots();
-setTimeout(() => { const b = document.querySelector('#agent svg.robot'); b && b.wave && b.wave(); }, 1500);
+
+/* kopírovací tlačítka (data-copy = id prvku s textem) */
+$$('.mpt [data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const txt = document.getElementById(b.dataset.copy).textContent.trim(), old = b.textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = '✓ Zkopírováno'; }
+  catch { b.textContent = 'Označ text a zkopíruj ručně'; }
+  setTimeout(() => { b.textContent = old; }, 1800);
+}));
+})();

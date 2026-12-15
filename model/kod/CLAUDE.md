@@ -1,6 +1,6 @@
 # Kontext projektu (předáno z chatu v Claude)
 
-> **Přestěhováno 14. 12. 2026:** web „Milion pod tlakem“ teď bydlí v repozitáři investi-n-stit ve složce riziko-portfolia/ (https://dv7kjkk6kd-star.github.io/investi-n-stit/riziko-portfolia/). Python kód a výstupy zůstaly v repozitáři portfolio-risk-engine, který je archivovaný (jen ke čtení, web přesměrovává).
+> **Stav od 15. 12. 2026:** tahle složka je `model/kod/` v repozitáři investi-n-stit (Investiční štít). Repozitář portfolio-risk-engine je smazaný a web „Milion pod tlakem“ taky: jeho stránky jsou teď přímo ve štítu (`#riziko`, `#krize`, kalkulačka bytu, metodika v `#pravidla`). Web čte výsledky z `model/data.js`, který zapisuje `python site/build.py`. Hračky jsou v `model/riziko.js`. Popis souborů níž, který mluví o index.html, riziko/, krize/, app.js a style.css, je historický.
 
 
 Uživatel: Daniel (Instagram @d.toman39). Píše česky, odpovídej česky. Zajímá ho
@@ -34,8 +34,7 @@ v `NEMOVITOSTI.md`. To je další úkol po ověření a nahrání tohoto projekt
 
 ## Tento repozitář
 
-Repozitář: `dv7kjkk6kd-star/portfolio-risk-engine` (veřejný, web na GitHub Pages:
-https://dv7kjkk6kd-star.github.io/portfolio-risk-engine/)
+Repozitář: investi-n-stit (složka model/kod; web https://dv7kjkk6kd-star.github.io/investi-n-stit/#riziko)
 
 - `portfolio_risk.py` – celý model. `python portfolio_risk.py` (data z `data/ceny.csv`),
   `--source yahoo` stáhne čerstvá data přes yfinance.
@@ -56,9 +55,7 @@ https://dv7kjkk6kd-star.github.io/portfolio-risk-engine/)
 
 ## Další kroky
 
-1. Nahrát repozitář na GitHub (`git init`, první commit, `gh repo create
-   portfolio-risk-engine --public --source . --push`) a odkaz dát do CV.
-   Commit a push dělej jen na výslovný pokyn uživatele.
+1. Hotovo: kód je v repozitáři investi-n-stit. Žádný samostatný repozitář nezakládej.
 2. Spustit s `--source yahoo` a ověřit, že výsledky sedí s čerstvými daty.
 3. Možná vylepšení: EWMA/GARCH volatilita do backtestu (rychlejší reakce),
    interaktivní report, vlastní portfolio uživatele místo modelového.
