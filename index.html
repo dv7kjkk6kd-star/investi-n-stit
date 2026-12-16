@@ -695,8 +695,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
     <!-- PORTFOLIO -->
     <section class="view" id="v-portfolio" hidden>
-      <h1>Modelové portfolio</h1>
-      <p class="lead">Akcie, které z watchlistu vybral model štítu, a 15% rezerva. Zadej, kolik chceš investovat, a tabulka spočítá částku pro každou akcii. Váhy se mění jen nedělním přepočtem.</p>
+      <div class="hero" style="--h1:#064E3B;--h2:#10B981" data-mark="MODEL">
+        <span class="eyebrow">Akcie · modelové portfolio</span>
+        <h1>Modelové portfolio</h1>
+        <p class="lead">Akcie, které z watchlistu vybral model štítu, a 15% rezerva. Zadej, kolik chceš investovat, a tabulka spočítá částku pro každou akcii. Váhy se mění jen nedělním přepočtem.</p>
+      </div>
       <div class="two" style="margin-top:0;margin-bottom:16px">
         <div class="card"><div class="ch"><h2>Kolik investovat</h2></div>
           <div class="calc"><label for="vklad">Jednorázový vklad (€)<input id="vklad" type="number" min="0" step="500" value="10000"></label>
@@ -709,15 +712,21 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
     <!-- TÉMATA -->
     <section class="view" id="v-temata" hidden>
-      <h1>Tržní témata</h1>
-      <p class="lead">Každé téma má tři scénáře s pravděpodobností a dopadem na roční výnos dotčených akcií. Zelená část pruhu je býčí scénář, šedá základní, červená medvědí. Novinky doplňuje nedělní přepočet.</p>
+      <div class="hero" style="--h1:#3B0B7A;--h2:#8B5CF6" data-mark="SCÉNÁŘE">
+        <span class="eyebrow">Akcie · tržní témata</span>
+        <h1>Tržní témata</h1>
+        <p class="lead">Každé téma má tři scénáře s pravděpodobností a dopadem na roční výnos dotčených akcií. Zelená část pruhu je býčí scénář, šedá základní, červená medvědí. Novinky doplňuje nedělní přepočet.</p>
+      </div>
       <div class="tgrid" id="tgrid"></div>
     </section>
 
     <!-- SIMULACE -->
     <section class="view" id="v-simulace" hidden>
-      <h1>Kam se může portfolio dostat</h1>
-      <p class="lead">Monte Carlo: 10 000 možných budoucností v eurech s tlustými chvosty (krachy přicházejí častěji, než říká normální rozdělení). 10 000 € na začátku a 300 € každý měsíc.</p>
+      <div class="hero" style="--h1:#0B3A5A;--h2:#0EA5C6" data-mark="10 000×">
+        <span class="eyebrow">Akcie · Monte Carlo</span>
+        <h1>Kam se může portfolio dostat</h1>
+        <p class="lead">Monte Carlo: 10 000 možných budoucností v eurech s tlustými chvosty (krachy přicházejí častěji, než říká normální rozdělení). 10 000 € na začátku a 300 € každý měsíc.</p>
+      </div>
       <div class="card" style="margin-bottom:16px"><div class="ch"><h2>Rozpětí hodnoty portfolia</h2><small>bod = medián · sloupec = 10.–90. percentil · čárkovaně vloženo</small></div><div class="chart" id="fan" style="height:340px"></div></div>
       <div class="card"><div class="tw"><table id="mct"><thead><tr><th>Varianta</th><th class="n">Medián p.a.</th><th class="n">Medián 10 let</th><th class="n">Pesimistický decil</th><th class="n">Optimistický decil</th><th class="n">Propad &gt; 35 % (10 let)</th><th class="n">Medián max. propadu</th></tr></thead><tbody></tbody></table></div></div>
     </section>
@@ -959,9 +968,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
     <!-- NEMOVITOSTI: KALKULAČKA -->
     <section class="view nemv" id="v-nem-kalk" hidden>
       <nav class="subnav" aria-label="Nemovitosti" data-subnav="nem"></nav>
-      <span class="eyebrow">Nemovitosti · nástroj</span>
-      <h1>Kalkulačka výnosu bytu</h1>
-      <p class="lead">Posuvníky mění výpočet okamžitě. Výchozí hodnoty odpovídají typickému bytu za 4 mil. Kč s investiční hypotékou podle pravidel ČNB (70 % LTV). Výpočet je orientační, před koupí ho ověř s hypotečním poradcem a daňovým poradcem.</p>
+      <div class="hero" data-mark="KALKULAČKA">
+        <span class="eyebrow">Nemovitosti · nástroj</span>
+        <h1>Kalkulačka výnosu bytu</h1>
+        <p class="lead">Posuvníky mění výpočet okamžitě. Výchozí hodnoty odpovídají typickému bytu za 4 mil. Kč s investiční hypotékou podle pravidel ČNB (70 % LTV). Výpočet je orientační, před koupí ho ověř s hypotečním poradcem a daňovým poradcem.</p>
+      </div>
       <div class="two split">
         <div class="card">
           <div class="ch"><h2>Byt a nájem</h2><div class="presets" id="k-presets"><button type="button" data-p="praha">Praha 2+kk</button><button type="button" data-p="brno">Brno 2+kk</button><button type="button" data-p="region">Krajské město 2+1</button><button type="button" data-p="garsonka">Garsonka</button></div></div>
@@ -1097,9 +1108,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
     <!-- NEMOVITOSTI: FINANCOVÁNÍ -->
     <section class="view nemv" id="v-nem-fin" hidden>
       <nav class="subnav" aria-label="Nemovitosti" data-subnav="nem"></nav>
-      <span class="eyebrow">Nemovitosti · financování</span>
-      <h1>Kolik ti banka půjčí v roce 2026</h1>
-      <p class="lead">Od 1. 4. 2026 doporučuje ČNB pro investiční hypotéky (pronájem a každý třetí a další byt) LTV nejvýš 70 % a DTI nejvýš 7. Pro vlastní bydlení zůstává 90 % do 36 let a 80 % nad 36 let. Jde o doporučení, banky mají omezený prostor pro výjimky.</p>
+      <div class="hero" data-mark="ČNB">
+        <span class="eyebrow">Nemovitosti · financování</span>
+        <h1>Kolik ti banka půjčí v roce 2026</h1>
+        <p class="lead">Od 1. 4. 2026 doporučuje ČNB pro investiční hypotéky (pronájem a každý třetí a další byt) LTV nejvýš 70 % a DTI nejvýš 7. Pro vlastní bydlení zůstává 90 % do 36 let a 80 % nad 36 let. Jde o doporučení, banky mají omezený prostor pro výjimky.</p>
+      </div>
       <div class="two split eq">
         <div class="card"><div class="ch"><h2>Tvoje situace</h2></div>
           <div style="display:flex;flex-direction:column;gap:16px">
@@ -1151,9 +1164,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
     <!-- AUTA: KALKULAČKA -->
     <section class="view autv" id="v-aut-kalk" hidden>
       <nav class="subnav" aria-label="Auta" data-subnav="aut"></nav>
-      <span class="eyebrow">Auta · nástroj</span>
-      <h1>Vydělá to auto, nebo je to koníček?</h1>
-      <p class="lead">Posuvníky mění výpočet okamžitě. Hodnota auta roste ze kupní ceny podle zvoleného zhodnocení, renovace se počítá jako náklad (do ceny se často nepromítne celá). Roční náklady rostou o 2,5 % ročně. Výpočet je orientační.</p>
+      <div class="hero" data-mark="KALKULAČKA">
+        <span class="eyebrow">Auta · nástroj</span>
+        <h1>Vydělá to auto, nebo je to koníček?</h1>
+        <p class="lead">Posuvníky mění výpočet okamžitě. Hodnota auta roste ze kupní ceny podle zvoleného zhodnocení, renovace se počítá jako náklad (do ceny se často nepromítne celá). Roční náklady rostou o 2,5 % ročně. Výpočet je orientační.</p>
+      </div>
       <div class="two split">
         <div class="card">
           <div class="ch"><h2>Auto a náklady</h2><div class="presets" id="a-presets"><button type="button" data-p="youngtimer">Youngtimer</button><button type="button" data-p="vychod">Klasika z východu</button><button type="button" data-p="sport">Sportovní z aukce</button><button type="button" data-p="usa">Dovoz z USA</button></div></div>
@@ -1220,8 +1235,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
     <!-- DALŠÍ INVESTICE -->
     <section class="view" id="v-investice" hidden>
-      <h1>Další investice</h1>
-      <p class="lead" id="inv-lead">Nemovitosti, auta, mince a zlato: týden v kostce a příležitosti na nový týden.</p>
+      <div class="hero" style="--h1:#0B3A2E;--h2:#22A66B" data-mark="TÝDEN">
+        <span class="eyebrow">Další investice · týden v kostce</span>
+        <h1>Další investice</h1>
+        <p class="lead" id="inv-lead">Nemovitosti, auta, mince a zlato: týden v kostce a příležitosti na nový týden.</p>
+      </div>
       <div class="cards4" id="inv-cards"></div>
     </section>
     <section class="view" id="v-invtab" hidden>
@@ -1253,8 +1271,11 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
     <!-- PRAVIDLA -->
     <section class="view" id="v-pravidla" hidden>
-      <h1>Pravidla strategie</h1>
-      <p class="lead">Pravidla jsou napsaná předem, aby rozhodnutí v propadu neřídily emoce.</p>
+      <div class="hero" style="--h1:#3A0B2E;--h2:#E0457B" data-mark="PRAVIDLA">
+        <span class="eyebrow">Akcie · strategie</span>
+        <h1>Pravidla strategie</h1>
+        <p class="lead">Pravidla jsou napsaná předem, aby rozhodnutí v propadu neřídily emoce.</p>
+      </div>
       <div class="two" style="margin-top:0">
         <div class="card"><div class="ch"><h2>Co dělat</h2></div><ol>
           <li><b>Jednorázový vklad:</b> 15 % do rezervy. Akcie v nákupní zóně kupuj hned, akcie nad vnitřní hodnotou z třetiny hned a zbytek během 6 měsíců.</li>
